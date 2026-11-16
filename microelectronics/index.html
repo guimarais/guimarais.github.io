@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A practical, rigorous microelectronics course: circuits, semiconductor physics, analog design, ESP32, Raspberry Pi and a scientific-instrument capstone.">
+  <meta name="color-scheme" content="light dark">
+  <title>Microelectronics — Luis Guimarais</title>
+  <script src="../theme.js"></script>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="./course.css">
+  <script type="module" src="./course.mjs"></script>
+</head>
+<body class="course-site">
+  <a class="skip-link" href="#main">Skip to course content</a>
+  <header class="site-header course-wrap">
+    <a class="wordmark" href="../" aria-label="Luis Guimarais portfolio"><span class="brand-mark" aria-hidden="true">[&nbsp;]</span> Personal <span class="wordmark-divider">/</span> Portfolio</a>
+    <nav aria-label="Main navigation"><a href="../#work">Work</a><a href="./" aria-current="page">Microelectronics</a><a href="../#about">About</a></nav>
+    <button id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span aria-hidden="true">◐</span><span class="theme-label">Dark</span></button>
+  </header>
+  <div class="mobile-bar course-wrap">
+    <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="course-menu"><span aria-hidden="true">☰</span> Browse course</button>
+    <span id="mobile-progress">00 / 19 complete</span>
+  </div>
+  <div class="course-shell course-wrap">
+    <aside class="course-sidebar" id="course-menu" aria-label="Course navigation">
+      <a class="course-name" href="#overview">Microelectronics<span>Circuits → instruments</span></a>
+      <label class="search-label" for="course-search">Search the handbook</label>
+      <div class="search-box"><span aria-hidden="true">⌕</span><input id="course-search" type="search" placeholder="Noise, I²C, photodiodes…" autocomplete="off" aria-keyshortcuts="Control+k Meta+k"><kbd aria-hidden="true">⌘ K</kbd></div>
+      <div class="progress-panel">
+        <div><span>Your progress</span><span id="progress-count">0 of 19</span></div>
+        <progress id="course-progress" value="0" max="19" aria-label="Core chapters completed"></progress>
+        <p id="storage-note">Saved in this browser.</p>
+      </div>
+      <nav id="chapter-nav" aria-label="Chapters and handbook"><p class="muted">Loading the handbook…</p></nav>
+      <a class="source-link" href="https://github.com/guimarais/microelectronics" target="_blank" rel="noopener noreferrer">Course source on GitHub <span aria-hidden="true">↗</span></a>
+    </aside>
+    <main id="main" class="course-main" tabindex="-1">
+      <div id="page-kicker" class="page-kicker">Independent study / Microelectronics</div>
+      <section id="search-panel" class="search-panel" hidden aria-label="Search results">
+        <div class="search-heading"><h1>Find your next answer.</h1><button id="clear-search" type="button">Back to reading <span aria-hidden="true">×</span></button></div>
+        <p id="search-status" role="status"></p>
+        <div id="search-results"></div>
+      </section>
+      <div id="reader">
+        <div id="page-intro"></div>
+        <div id="chapter-tools" class="chapter-tools" hidden>
+          <a id="resources-jump" href="#">Readings &amp; videos <span aria-hidden="true">↘</span></a>
+          <label class="completion-control"><input id="chapter-complete" type="checkbox"> Mark chapter complete</label>
+        </div>
+        <article id="reading" class="reading" aria-label="Course content"><p>Loading the course…</p></article>
+        <nav id="chapter-pager" class="chapter-pager" aria-label="Previous and next chapter"></nav>
+      </div>
+      <footer class="course-footer">
+        <span id="edition-status" role="status">Opening the course edition…</span>
+        <button id="refresh-content" type="button">Check for updates <span aria-hidden="true">↻</span></button>
+        <a href="../">Back to portfolio <span aria-hidden="true">↗</span></a>
+      </footer>
+      <noscript><p>The interactive reader needs JavaScript. All course chapters, labs and reading links are also available in the <a href="https://github.com/guimarais/microelectronics/blob/main/COURSE.md">course handbook on GitHub</a>.</p></noscript>
+    </main>
+  </div>
+</body>
+</html>
