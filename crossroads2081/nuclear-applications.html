@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nuclear applications in space: a technical one-page comparison of radioisotope heating and power, fission electricity, nuclear thermal and electric propulsion, and advanced concepts.">
+  <title>Nuclear applications in space — Crossroads 2081</title>
+  <link rel="icon" href="./assets/symbol.webp" type="image/webp">
+  <link rel="stylesheet" href="./style.css?v=20261130-1">
+  <link rel="stylesheet" href="./navigation.css?v=20261205-1">
+  <style>
+    .nuclear-study{max-width:1120px;padding-block:32px 56px}.study-back{font-size:1rem;font-weight:700;color:var(--blue)}.study-intro{padding-block:30px 26px}.study-intro .eyebrow{margin-bottom:14px}.study-intro h1{font-size:clamp(2.5rem,5vw,4.2rem);max-width:19ch}.study-intro .lead{max-width:77ch;margin-top:18px;font-size:1.0625rem}.study-meta{font-size:.875rem;color:var(--muted);margin-top:16px}.energy-note{padding:18px 22px;background:var(--pale);border-left:4px solid var(--cyan);margin-bottom:26px;font-size:1rem}.comparison{width:100%;border-collapse:collapse;table-layout:fixed;font-size:1rem;line-height:1.6}.comparison caption{text-align:left;font-size:1.35rem;font-weight:700;letter-spacing:-.025em;margin-bottom:16px}.comparison thead{background:var(--navy);color:white}.comparison th,.comparison td{text-align:left;vertical-align:top;padding:20px 18px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.comparison thead th:first-child{width:24%}.comparison thead th:nth-child(2){width:41%}.comparison tbody th{font-weight:400}.application{font-weight:700;font-size:1.0625rem;line-height:1.3}.flow{display:block;color:var(--muted);font:400 .875rem/1.6 ui-monospace,monospace;margin-top:9px}.maturity{display:inline-block;font-size:.875rem;font-weight:700;line-height:1.4;margin-bottom:7px;color:var(--blue)}.maturity.development{color:#805000}.maturity.concept{color:#67458a}.evidence{display:block;margin-top:8px;font-size:.875rem;color:var(--blue)}.beyond{margin-top:28px;padding:24px;background:#f5f9fc;border-top:3px solid var(--orange)}.beyond h2,.engineering h2,.source-links h2{font-size:1.4rem;letter-spacing:-.025em;line-height:1.25;margin-bottom:12px}.beyond p,.engineering p{font-size:1rem}.beyond p+p{margin-top:12px}.engineering{padding-block:26px;border-bottom:1px solid var(--line)}.source-links{padding-top:24px}.source-links p{font-size:.875rem;color:var(--muted)}.source-links p+p{margin-top:10px}.source-links a{color:var(--blue)}.footer{margin-top:28px}.comparison a:hover{color:var(--blue)}
+    @media(max-width:720px){.nuclear-study{padding-top:24px}.study-intro{padding-top:24px}.comparison,.comparison tbody,.comparison tr,.comparison th,.comparison td{display:block;width:100%}.comparison thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.comparison tr{padding:20px 0;border-top:2px solid var(--line)}.comparison th,.comparison td{padding:0 0 12px;border:0}.comparison td:last-child{padding-bottom:0}.comparison td::before{display:block;font-weight:700;font-size:.875rem;margin-bottom:5px;content:attr(data-label)}.flow{margin-top:5px}.beyond{padding:20px}.energy-note{padding:16px 18px}}
+    @media print{.site-header,.study-back,.footer{display:none}.nuclear-study{max-width:none;padding:0}.study-intro{padding-top:0}.study-intro h1{font-size:2rem}.comparison{font-size:10pt}.comparison th,.comparison td{padding:9px}.comparison tr,.beyond{break-inside:avoid}.flow,.maturity,.evidence,.source-links p{font-size:9pt}.beyond,.engineering{padding:12px;margin-top:12px}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#study">Skip to study</a>
+  <header class="site-header">
+    <a class="site-brand" href="./" aria-label="Crossroads 2081 home"><img src="./assets/wordmark.webp" alt="Crossroads 2081" width="1202" height="375"></a>
+    <nav aria-label="Main navigation"><a href="./#wave-one">Fleet</a><a href="./studies.html" aria-current="page">Studies</a><a href="./#studies">Research</a><a href="./#sources">Sources</a></nav>
+    <a class="site-portfolio" href="../">Luis Guimarais / Portfolio</a>
+  </header>
+  <main id="study" class="wrap nuclear-study">
+    <a class="study-back" href="./studies.html">All studies</a>
+    <header class="study-intro">
+      <p class="eyebrow">Technology study / Heat, electricity &amp; propulsion</p>
+      <h1>Nuclear applications<br>in space.</h1>
+      <p class="lead">Nuclear energy supplies long-lived heat, sunlight-independent electricity and high-performance propulsion. The mission benefit depends on how that energy reaches the spacecraft’s systems or exhaust.</p>
+      <p class="study-meta">Technical one-pager · Based on <a href="https://beyondnerva.wordpress.com/">Beyond NERVA</a>, checked against primary sources · 6 December 2026</p>
+    </header>
+    <p class="energy-note"><strong>Two established sources, several applications.</strong> Radioisotopes release decay heat continuously; fission reactors control a chain reaction. Electricity generation adds a conversion stage. Electric thrusters can use solar or nuclear power; their energy source determines whether the system is nuclear electric.</p>
+    <table class="comparison" role="table">
+      <caption>What each system enables</caption>
+      <thead><tr><th scope="col">Application / energy path</th><th scope="col">Operating principle &amp; mission use</th><th scope="col">Engineering trade-off &amp; maturity</th></tr></thead>
+      <tbody>
+        <tr>
+          <th scope="row"><a class="application" href="https://beyondnerva.wordpress.com/radioisotope-power-sources/">Radioisotope heating</a><span class="flow">Decay → useful heat</span></th>
+          <td>Radioisotope heater units <strong>(RHUs)</strong>, typically using plutonium-238, warm components directly. They protect electronics and mechanisms during cold surface operations and deep-space missions without drawing electrical heater power.</td>
+          <td><span class="maturity">Flight-proven</span><br>Continuous heat cannot be switched off and declines with decay. A NASA RHU supplies about <strong>1 W of heat</strong>.<a class="evidence" href="https://science.nasa.gov/planetary-science/programs/radioisotope-power-systems/thermal-radioisotope-heater-units/">NASA: RHUs</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a class="application" href="https://beyondnerva.wordpress.com/radioisotope-power-sources/">Radioisotope electricity</a><span class="flow">Decay → heat → electricity</span></th>
+          <td>Radioisotope thermoelectric generators <strong>(RTGs)</strong> use thermocouples to convert heat into electricity without moving parts. They power distant probes, landers and rovers; excess heat can also warm hardware.</td>
+          <td><span class="maturity">Flight-proven</span><br>Low conversion efficiency and scarce isotopes limit scaling. An MMRTG provides roughly <strong>110 W electric at mission start</strong>; output falls over time.<a class="evidence" href="https://science.nasa.gov/planetary-science/programs/radioisotope-power-systems/faq/">NASA: RTG principles &amp; output</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a class="application" href="https://beyondnerva.wordpress.com/fission-power-systems/">Fission electricity</a><span class="flow">Fission → heat → electricity</span></th>
+          <td>A reactor supplies heat to static converters or heat engines, such as Stirling or Brayton systems. Electricity supports spacecraft loads and proposed Moon/Mars habitats, mining and propellant production through darkness.</td>
+          <td><span class="maturity">Satellite flight heritage</span><br>Shielding, conversion equipment and radiators add mass. SNAP-10A flew; Kilopower’s KRUSTY was a ground demonstration. <strong>Surface plants remain developmental.</strong><a class="evidence" href="https://www.nasa.gov/wp-content/uploads/2023/04/nasa-utilization-of-space-nuclear-systems.pdf">NASA: space nuclear systems</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a class="application" href="https://beyondnerva.wordpress.com/nuclear-thermal-propulsion/">Nuclear thermal propulsion (NTP)</a><span class="flow">Fission → hot propellant → thrust</span></th>
+          <td>Reactor heat raises propellant temperature, usually hydrogen, before expansion through a nozzle. High thrust suits major orbital burns and planetary transfers. Around <strong>900 s specific impulse</strong> is a representative solid-core design benchmark.</td>
+          <td><span class="maturity development">Ground-demonstrated</span><br>Rover/NERVA tested solid-core engines; NTP has no flight heritage. Fuel temperature, hydrogen attack, cryogenic tank volume and storage constrain the system.<a class="evidence" href="https://ntrs.nasa.gov/citations/20210026680">NASA: NTP performance &amp; materials</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a class="application" href="https://beyondnerva.wordpress.com/electric-propulsion/">Nuclear electric propulsion (NEP)</a><span class="flow">Fission → electricity → thrust</span></th>
+          <td>A reactor powers ion, Hall or other electric thrusters. High exhaust velocity reduces propellant consumption for sustained transfers, cargo transport and deep-space exploration; propulsion and onboard systems share electrical power.</td>
+          <td><span class="maturity development">High-power systems in development</span><br>Low acceleration trades against power-system mass and heat rejection. SNAP-10A carried an early reactor-powered ion-thruster experiment; this is limited flight heritage.<a class="evidence" href="https://www.nasa.gov/wp-content/uploads/2023/04/nasa-utilization-of-space-nuclear-systems.pdf">NASA: historical experiment</a><a class="evidence" href="https://www.nasa.gov/centers-and-facilities/glenn/sr-1-freedom-advances-with-progress-on-nuclear-power-module/">NASA: current NEP development</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a class="application" href="https://beyondnerva.wordpress.com/nuclear-pulse-propulsion/">Nuclear pulse propulsion</a><span class="flow">Nuclear pulses → momentum → thrust</span></th>
+          <td>Repeated nuclear energy releases push a plate or sail, or drive magnetically directed plasma. Orion and Medusa study large interplanetary craft; fusion and hybrid concepts such as Longshot and PuFF explore more ambitious missions.</td>
+          <td><span class="maturity concept">Concepts &amp; studies</span><br>Pulse coupling, shock loading, radiation and repeatable energy release remain major obstacles. No integrated nuclear pulse spacecraft has flown.<a class="evidence" href="https://www.nasa.gov/general/pulsed-fission-fusion-puff-propulsion-system/">NASA: PuFF concept</a></td>
+        </tr>
+      </tbody>
+    </table>
+    <section class="beyond" aria-labelledby="variants">
+      <h2 id="variants">Further branches on Beyond NERVA</h2>
+      <p><strong>Liquid, vapour and gas-core NTP:</strong> proposed routes to hotter propellant and higher exhaust velocity, with difficult fuel containment and heat transfer. The <a href="https://beyondnerva.wordpress.com/2020/03/21/the-nuclear-lightbulb-a-brief-introduction/">“nuclear lightbulb”</a> is a gas-core concept, not a flight engine.</p>
+      <p><strong>Bimodal systems:</strong> one reactor provides propulsion and electrical power in different operating modes. <strong>Radioisotope thermal thrusters:</strong> decay heat directly heats propellant; <a href="https://ntrs.nasa.gov/citations/19670037822">POODLE</a> is a historical research example. <strong>Dynamic radioisotope generators:</strong> heat engines seek better conversion efficiency than thermocouples, with added moving machinery. These variants have no operational space-system heritage.</p>
+    </section>
+    <section class="engineering" aria-labelledby="comparison-rule">
+      <h2 id="comparison-rule">Compare the complete system</h2>
+      <p>Specific impulse measures propellant economy, not acceleration: higher exhaust velocity demands more power per unit thrust. Account for tanks, converters, shielding and radiators as well as the nuclear source. W thermal and W electric are different quantities; useful electricity leaves waste heat to reject. <a href="https://www.nationalacademies.org/read/25977/chapter/4">National Academies engineering assessment</a>.</p>
+    </section>
+    <section class="source-links" aria-labelledby="sources">
+      <h2 id="sources">Sources &amp; interpretation</h2>
+      <p>Application links open Beyond NERVA’s topic pages; evidence links provide primary corroboration. Its historical survey supplies the scope, while NASA and National Academies sources anchor performance and readiness. Readiness labels describe the application or stated variant, not every component. They are descriptive, not formal technology-readiness ratings.</p>
+      <p>This landscape informs Crossroads 2081’s engineering vocabulary; it does not select a fleet propulsion or outpost power system. Related study: <a href="./escaping-gravity-wells.html">Escaping gravity wells</a>.</p>
+    </section>
+    <footer class="footer"><span>Crossroads 2081 / Nuclear applications in space</span><a href="./studies.html">Browse all studies</a></footer>
+  </main>
+</body>
+</html>
