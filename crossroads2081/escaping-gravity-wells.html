@@ -1,0 +1,416 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Alternative launch and propulsion: centrifuges, mass drivers, tethers, elevators, beamed energy and exotic engines, compared across Earth, Moon and Mars."><title>Escaping gravity wells — Crossroads 2081</title><link rel="stylesheet" href="./navigation.css?v=20261205-1"><style>body{background:#f7fafb;color:#163246;font-family:system-ui,sans-serif;line-height:1.75}main{max-width:1120px;margin:auto;padding:45px 24px 80px}h1{font-size:clamp(2.8rem,6vw,5.5rem);line-height:1.05;letter-spacing:-.045em}h2{font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.25;margin:3rem 0 1.25rem;scroll-margin-top:1rem}a{color:#12688b}p,li{max-width:85ch}.table-wrap{overflow:auto;margin:24px 0;background:white;border:1px solid #d5e0e6}table{border-collapse:collapse;min-width:650px;width:100%;font-size:.92rem}th,td{text-align:left;vertical-align:top;padding:15px;border-bottom:1px solid #d5e0e6}th{background:#e8f2f6}article>ul{padding-left:24px}.contents{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px;padding:24px;background:#e8f2f6;margin:30px 0}.contents a{font-size:.92rem}.explore{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;background:#e8f2f6;padding:28px;border-top:4px solid #12688b;margin:32px 0}.explore svg{width:100%;height:auto}.explore h2{margin-top:0}.open-explorer{display:inline-block;background:#12688b;color:white;padding:10px 18px;font-weight:700;text-decoration:none}.eyebrow{font-size:.8rem;letter-spacing:.1em;color:#12688b;font-weight:700}.toplinks{display:flex;flex-wrap:wrap;gap:20px}@media(max-width:650px){.contents,.explore{grid-template-columns:1fr}main{padding:30px 18px}td,th{padding:10px}}</style></head><body><a href="#study" class="skip">Skip to study</a><header class="site-header"><a aria-label="Crossroads 2081 home" class="site-brand" href="./"><img alt="Crossroads 2081" height="375" src="./assets/wordmark.webp" width="1202"/></a><nav aria-label="Main navigation"><a href="./#wave-one">Fleet</a><a aria-current="page" href="./studies.html">Studies</a><a href="./#studies">Research</a><a href="./#sources">Sources</a></nav><a class="site-portfolio" href="../">Luis Guimarais / Portfolio</a></header><main id="study"><nav class="toplinks"><a href="./studies.html">← All studies</a><a href="./escaping-gravity-wells.prototype.html">Physics explorer</a></nav><section class="explore"><div><p class="eyebrow">ONE PACKAGE / THREE WORLDS</p><h2>Same cargo.<br>Very different launchers.</h2><p>Change gravity well, acceleration and track length. See why a compact launcher demands rugged cargo—and why orbital speed alone is not orbit.</p><a class="open-explorer" href="./escaping-gravity-wells.prototype.html">Open the physics explorer</a><p><small>Throwaway kinematic prototype · no trajectory or structural qualification.</small></p></div><svg viewBox="0 0 480 280" role="img" aria-labelledby="gravity-chart-title"><title id="gravity-chart-title">Ideal straight track lengths at 100 Earth g for surface escape: Earth 64 km, Mars 12.75 km, Moon 2.94 km</title><g font-family="system-ui" font-size="16" fill="#163246"><text x="10" y="25">100 g · ideal escape-speed track length</text><text x="10" y="73">Earth</text><rect x="90" y="50" width="310" height="30" fill="#12688b"/><text x="405" y="73">64 km</text><text x="10" y="133">Mars</text><rect x="90" y="110" width="62" height="30" fill="#12688b"/><text x="165" y="133">12.75 km</text><text x="10" y="193">Moon</text><rect x="90" y="170" width="14" height="30" fill="#12688b"/><text x="117" y="193">2.94 km</text><text x="10" y="250" font-size="13">No atmosphere, trajectory or gravity losses included.</text></g></svg></section><nav class="contents" aria-label="Study contents"><a href="#section-1">1. Assessment</a><a href="#section-2">2. Four jobs that must stay separate</a><a href="#section-3">3. The size of the wells</a><a href="#section-4">4. Transparent launcher arithmetic</a><a href="#section-5">5. Centrifuges: SpinLaunch and related rotary launchers</a><a href="#section-6">6. Magnetic catapults: mass drivers, coilguns, railguns and StarTram</a><a href="#section-7">7. Guns and light-gas launchers</a><a href="#section-8">8. Elevators, skyhooks and momentum exchange</a><a href="#section-9">9. Launch loops, orbital rings and other supported tracks</a><a href="#section-10">10. Beamed launch and atmospheric assistance</a><a href="#section-11">11. Exotic engines: real physics, very different readiness</a><a href="#section-12">12. Speculative physics: include, but do not promote to capability</a><a href="#section-13">13. Provisional 2081 shortlist</a><a href="#section-14">14. Explorer, decision tree and next work</a><a href="#section-15">15. Evidence and limits</a></nav><article><h1>Escaping gravity wells</h1>
+<p><strong>Crossroads 2081 · research study · 5 December 2026</strong></p>
+<p><strong>Creator-confirmed brief:</strong> compare Earth, Moon and Mars; distinguish surface-to-orbit, escape and propulsion after launch; survey demonstrated hardware, unbuilt engineering concepts and speculative physics; assess people/fragile modules separately from rugged bulk cargo. Use an illustrative <strong>1-tonne launched package</strong>, transparent physics and an interactive explorer. Develop a known-physics 2081 shortlist without selecting a launch architecture or changing the fleet.</p>
+<p><a href="./escaping-gravity-wells.prototype.html">Open the physics explorer</a> · <a href="#source-dossier">Primary-source evidence dossier</a></p>
+<h2 id="section-1">1. Assessment</h2>
+<p><strong>There is no single replacement for the chemical rocket. There are several ways to move energy, reaction mass and machinery off the departing vehicle—and several advanced rockets that change the energy source.</strong> Their usefulness depends on where the journey begins and what can survive the launch.</p>
+<p>For this setting, the most useful non-chemical-launch study candidate is a <strong>lunar electromagnetic bulk-cargo exporter</strong>, paired with a real receiving and capture system. Earth's atmosphere makes hypersonic surface exits much harder; crew transport imposes a different acceleration and abort problem. In-space electric propulsion is already a useful alternative for patient freight, but it does not supply a surface launch service. These are study conclusions, not adopted vehicle requirements. The lunar recommendation is an inference from the comparison below and the historical <a href="https://ntrs.nasa.gov/citations/19770052951">lunar mass-driver transport study</a>.</p>
+<p>A useful comparison is the <strong>complete transport chain</strong>: prepare and package → accelerate or climb → clear the surface and atmosphere → insert or escape → navigate → rendezvous/capture → unload → recover equipment and replenish energy/momentum. A low electricity figure at the launcher answers only one part of that chain.</p>
+<h2 id="section-2">2. Four jobs that must stay separate</h2>
+<ul>
+<li><strong>Surface-to-orbit:</strong> reach an orbit whose path clears the body and, where relevant, the dense atmosphere.</li>
+<li><strong>Escape:</strong> leave the selected body's gravitationally bound region in the relevant trajectory model. Lunar escape still leaves the payload in Earth's gravitational environment.</li>
+<li><strong>In-space transfer:</strong> change an existing orbit or travel between bodies; high exhaust velocity can matter more than high instantaneous thrust.</li>
+<li><strong>Arrival and capture:</strong> match the destination's position and velocity. Hitting a catcher, arriving in a safe orbit and docking with Crossroads are different requirements.</li>
+</ul>
+<p>A projectile launched from the surface onto a bound two-body trajectory still has a trajectory intersecting that surface. Reaching orbital altitude, or even briefly attaining a quoted orbital speed, does not establish a safe orbit. A later burn, capture device or continuing support must change the trajectory. Escape speed is a ballistic energy reference; a slowly climbing powered vehicle need not attain that speed instantaneously. These distinctions follow from <a href="https://spsweb.fltops.jpl.nasa.gov/portaldataops/mpg/MPG_Docs/MPG%20Book/Release/Chapter7-OrbitalMechanics.pdf">JPL's orbital-mechanics reference</a>.</p>
+<h2 id="section-3">3. The size of the wells</h2>
+<div aria-label="Scrollable comparison table" class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Departure body</th>
+<th style="text-align:right">Surface gravity</th>
+<th style="text-align:right">Surface escape speed</th>
+<th>Environment</th>
+<th>Principal implication</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Earth</td>
+<td style="text-align:right">9.8 m/s²</td>
+<td style="text-align:right">11.2 km/s</td>
+<td>Dense air</td>
+<td>High surface velocity creates severe heating and drag; infrastructure must address its exit into air.</td>
+</tr>
+<tr>
+<td>Moon</td>
+<td style="text-align:right">1.6 m/s²</td>
+<td style="text-align:right">2.4 km/s</td>
+<td>Essentially airless</td>
+<td>Lower speed and no atmospheric transit make externally accelerated cargo attractive.</td>
+</tr>
+<tr>
+<td>Mars</td>
+<td style="text-align:right">3.7 m/s²</td>
+<td style="text-align:right">5.0 km/s</td>
+<td>Thin atmosphere</td>
+<td>Intermediate speed; atmospheric transit still needs analysis.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Rounded values from <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/">NASA's planetary fact sheet</a> and its <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/planetfact_notes.html">definitions</a>. The engineering implications are this study's interpretation. Standard Earth gravity, <strong>g₀ = 9.80665 m/s²</strong>, is used for every payload acceleration comparison; “100 g on the Moon” does not mean 100 times lunar gravity.</p>
+<p>For gravitational parameter μ and distance r from the centre: circular speed is <strong>√(μ/r)</strong>; escape speed is <strong>√(2μ/r)</strong>. An ideal impulsive escape burn from circular orbit costs <strong>(√2 − 1) times circular speed</strong>, substantially less than launching from the surface. These relations exclude atmosphere and third-body effects. <a href="https://spsweb.fltops.jpl.nasa.gov/portaldataops/mpg/MPG_Docs/MPG%20Book/Release/Chapter7-OrbitalMechanics.pdf">JPL reference</a>.</p>
+<h2 id="section-4">4. Transparent launcher arithmetic</h2>
+<p>At constant acceleration a from rest, <strong>track length L = v²/(2a)</strong> and <strong>acceleration time t = v/a</strong>. A centrifuge at constant tip speed has <strong>radial acceleration a = v²/R</strong>. Thus, for the same speed and nominal acceleration, its radius is twice the straight-track length. This does not account for rotor stress or spin-up loads.</p>
+<p>The launched package's kinetic energy is <strong>K = mv²/2</strong>. The table uses the rounded surface escape speeds above, a <strong>1,000 kg total accelerated package</strong>, and standard Earth g. These are author calculations, not launch-system specifications.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Body / escape reference</th>
+<th style="text-align:right">Straight track at 3 g</th>
+<th style="text-align:right">Straight track at 100 g</th>
+<th style="text-align:right">Centrifuge radius at 100 g</th>
+<th style="text-align:right">Package kinetic energy</th>
+<th style="text-align:right">Electrical input at assumed 70% efficiency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Earth / 11.2 km/s</td>
+<td style="text-align:right">2,132 km</td>
+<td style="text-align:right">64.0 km</td>
+<td style="text-align:right">127.9 km</td>
+<td style="text-align:right">62.72 GJ / 17.42 MWh</td>
+<td style="text-align:right">24.89 MWh</td>
+</tr>
+<tr>
+<td>Moon / 2.4 km/s</td>
+<td style="text-align:right">97.9 km</td>
+<td style="text-align:right">2.94 km</td>
+<td style="text-align:right">5.87 km</td>
+<td style="text-align:right">2.88 GJ / 0.80 MWh</td>
+<td style="text-align:right">1.14 MWh</td>
+</tr>
+<tr>
+<td>Mars / 5.0 km/s</td>
+<td style="text-align:right">424.9 km</td>
+<td style="text-align:right">12.75 km</td>
+<td style="text-align:right">25.49 km</td>
+<td style="text-align:right">12.50 GJ / 3.47 MWh</td>
+<td style="text-align:right">4.96 MWh</td>
+</tr>
+</tbody>
+</table></div>
+<p>At <strong>2 km/s in a 50 m radius</strong>, the radial acceleration is approximately <strong>8,158 g</strong>. This illustrates the central centrifuge trade: a compact fast rotor places enormous loads on its contents. Increasing package mass increases energy and force, not the ideal track length at fixed speed and acceleration.</p>
+<p><strong>3 g is a low-acceleration comparison setting, not a human rating; 100 g is not a blanket cargo qualification.</strong> Acceleration direction, duration, onset, vibration, liquids and internal supports matter. The table omits gravity along the track, atmospheric loss, launch angle, terrain, structural support, carrier return, power conversion outside the assumed efficiency and insertion/capture. A straight 2,132 km accelerator cannot be laid along a spherical Earth's surface without addressing curvature. None of these lengths proves a buildable route.</p>
+<p>The lunar case's 1.14 MWh per tonne implies <strong>11.4 MWh/day for ten shots/day</strong>, about <strong>0.48 MW average</strong> over 24 hours, for package acceleration under that efficiency assumption alone. At 100 g, the ideal straight-track acceleration lasts about <strong>2.45 seconds</strong>, implying roughly <strong>1.68 GW average electrical input during the shot</strong> under the same efficiency assumption. Storage discharge power, launcher auxiliaries, mining, refining and capture add separate requirements. Cheap energy per package is not cheap infrastructure or a transport price.</p>
+<h2 id="section-5">5. Centrifuges: SpinLaunch and related rotary launchers</h2>
+<p>A vacuum centrifuge stores rotational energy and releases a vehicle through a controlled exit. It exchanges onboard first-stage machinery for a large rotor, vacuum system and precise release mechanism.</p>
+<p><strong>Evidence:</strong> SpinLaunch documents suborbital flight tests, including a 2022 flight carrying selected partner components. That demonstrates flight and survival for those tested articles under those test conditions. Its orbital architecture is a proposed velocity boost with additional propulsion; the developer page's old service forecast is not an achieved milestone. <a href="https://www.youtube.com/watch?v=M_50TM3OeEw">SpinLaunch Test 10</a>, <a href="https://project-spinlaunch.webflow.io/orbital">orbital-system description</a>.</p>
+<p><strong>Assessment:</strong> potentially useful for qualified rugged payloads; a poor starting point for people or furnished habitat containers. On Earth, the projectile must survive a high-speed atmospheric exit. On the Moon, release accuracy, rotor integrity and payload loads remain even without air. Centrifuges are worth comparing with linear launchers, rather than assuming a smaller site means an easier machine. No orbital-service capability was established by the sources reviewed.</p>
+<h2 id="section-6">6. Magnetic catapults: mass drivers, coilguns, railguns and StarTram</h2>
+<p>A <strong>mass driver</strong> accelerates a package electromagnetically, potentially in a reusable carrier. A railgun uses a rail/armature electrical path; coil-driven systems use sequenced magnetic fields. These distinctions change wear and switching problems, not the need to control departure and arrival. NASA's historical <a href="https://www.nss.org/settlement/nasa/spaceresvol2/electromag.html">electromagnetic-launch study</a> examines several arrangements.</p>
+<p><strong>Lunar mass driver:</strong> the original Moon-to-L5 proposal includes trajectories and a catcher. A later study investigates roughly lunar-escape-speed packet launch. These are unbuilt transport architectures with a substantial analytical history. A present-day magnetic launcher experiment is evidence for acceleration hardware, not proof of lunar industrial export. <a href="https://ntrs.nasa.gov/citations/19770052951">1977 transport paper</a>, <a href="https://ntrs.nasa.gov/api/citations/19910073677/downloads/19910073677.pdf">A Lunar Mass Transportation System</a>.</p>
+<p><strong>StarTram:</strong> its authors propose an evacuated electromagnetic track, a high or elevated exit and very high launch speed. Their 2010 Gen-1 example still includes about <strong>0.5 km/s of rocket insertion</strong>. Gen-2's elevated passenger exit adds another major infrastructure challenge. The vacuum tube solves the acceleration environment inside the tube; its exit into air remains decisive. Historical construction dates and prices are proposal assumptions. <a href="https://maglaunch.com/upload/StarTram2010.pdf">Authors' paper</a>.</p>
+<p><strong>2081 inference:</strong> prioritize a small-package lunar exporter before imagining an Earth passenger catapult. A mature system could export oxygen, feedstock or standardized material packets, but each cargo needs containment, trajectory dispersion control and an arrival architecture. Exported material does not automatically reach the LEO yard: Earth approach, capture energy, orbital plane and final delivery require a separate mission design.</p>
+<h2 id="section-7">7. Guns and light-gas launchers</h2>
+<p>Guns replace a long powered track with a short, extremely demanding acceleration event. NASA's two-stage light-gas guns provide real hypervelocity test capability; they shoot projectiles into test chambers. SHARP was investigated for eventual launch applications. Neither establishes intact tonne-class orbital delivery. <a href="https://www.nasa.gov/centers-and-facilities/white-sands/two-stage-light-gas-guns/">NASA facility description</a>, <a href="https://digital.library.unt.edu/ark:/67531/metadc1279919/">LLNL institutional report</a>.</p>
+<p>For rugged pellets, launcher simplicity may justify studying the loads. For people, electronics assemblies, propellant tanks and modules, survivability is a major discriminator. High muzzle speed still leaves atmosphere, guidance and insertion unresolved.</p>
+<h2 id="section-8">8. Elevators, skyhooks and momentum exchange</h2>
+<div aria-label="Scrollable comparison table" class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Architecture</th>
+<th>What supplies the lift or velocity?</th>
+<th>Evidence and dominant unresolved issue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Earth space elevator</td>
+<td>Powered climber on a tensioned tether extending through geostationary altitude; rotational energy and power enter the transport budget</td>
+<td>NIAC engineering concept. Full-scale tether material, manufacture, defects, debris survival, deployment and dynamics remain unresolved.</td>
+</tr>
+<tr>
+<td>Lunar elevator</td>
+<td>Long tether balanced around Earth–Moon L1 or L2, with powered climbers</td>
+<td>NIAC concept with less severe material demands; deployment, lifetime, control and links to mines and destination orbits remain unproven.</td>
+</tr>
+<tr>
+<td>Momentum-exchange tether / rotating skyhook</td>
+<td>Capture and release exchange payload momentum with tether rotation/orbit</td>
+<td>Tethers have flight heritage; repeated transport-scale captures and reboost are a further system.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sources: <a href="https://www.niac.usra.edu/studies/472Edwards.html">Edwards Earth-elevator study</a>, <a href="https://www.niac.usra.edu/files/studies/final_report/1032Pearson.pdf">Pearson lunar-elevator report</a>, <a href="https://ntrs.nasa.gov/api/citations/19980151073/downloads/19980151073.pdf">NASA tether transportation study</a>.</p>
+<p>A skyhook's lower tip may reduce the launcher's required speed; it does not guarantee that an aircraft can simply fly up and dock. Capture geometry and timing are central. Each payload changes the tether's angular momentum and orbit; reboost or balanced returning traffic is needed. Electrodynamic reboost depends on the local magnetic/plasma environment and is not universally available.</p>
+<p>A lunar elevator is <strong>not a scaled-down Earth geostationary elevator</strong>. Its L1/L2 geometry connects different places and trajectories. Neither elevator's anchor location automatically serves a polar mining base. For 2081, lunar elevators and momentum exchange are useful alternatives to study after specifying routes, traffic and construction capability.</p>
+<h2 id="section-9">9. Launch loops, orbital rings and other supported tracks</h2>
+<p>A <strong>launch loop</strong> uses a fast moving rotor to support elevated transport infrastructure. An <strong>orbital ring</strong> uses orbiting moving mass with electromagnetic support points and potentially hanging access cables. Both shift the problem from a departing rocket to continuously operating, enormous machinery. Their original papers are system proposals, not demonstrations. <a href="https://www.orionsarm.com/fm_store/launchloop.pdf">Lofstrom's launch-loop paper</a>, <a href="https://nss.org/wp-content/uploads/Orbital-Rings.pdf">Birch's orbital-ring paper</a>.</p>
+<p>A cable ride to altitude still requires an orbital-velocity solution. Startup, power interruption, active control, maintenance and stored-energy failure behavior are integral, not late additions. These are compelling mature-civilization designs for a broad survey, but this study has no evidence establishing a 2081 construction path for the Crossroads network.</p>
+<p>Space fountains and other actively supported towers belong to this same broad infrastructure family: supporting weight continuously is itself an energy, control and failure-management problem. No separate performance rating is assigned here without a specific sourced architecture.</p>
+<h2 id="section-10">10. Beamed launch and atmospheric assistance</h2>
+<p><strong>Laser or microwave thermal propulsion:</strong> a remote source heats air or carried propellant to generate thrust. It moves the energy source off the vehicle but can still require reaction mass. Lightcraft experiments demonstrated small vehicles; microwave-thermal work includes thruster experiments and launch analysis. Beam tracking, atmospheric transmission, absorber temperature, weather and sustained vehicle performance separate these from orbital services. <a href="https://www.jstage.jst.go.jp/article/lsj/34/6/34_423/_article/-char/en">Lightcraft experimental account</a>, <a href="https://thesis.caltech.edu/2405/">Parkin's microwave-thermal thesis</a>.</p>
+<p><strong>Photon-pressure beaming</strong> is different: momentum comes directly from photons. Even perfect reflection gives <strong>F = 2P/c</strong>: an intercepted <strong>1 GW</strong> beam supplies only <strong>6.67 N</strong>, far below a tonne's Earth weight. Beamed ultralight probes do not demonstrate tonne-class surface launch. <a href="https://breakthroughinitiatives.org/concept/3">Starshot developer concept</a>.</p>
+<p><strong>Air launch, balloons, ramjets and SABRE-like combined cycles:</strong> altitude and atmospheric oxygen can reduce part of a rocket's burden; orbital speed still has to be supplied. SABRE remains partly chemical rocket propulsion, and an ESA-reported Mach-5-equivalent precooler test was a component test, not an integrated Mach 5 flight. Oxygen-consuming engines do not transfer directly to the Moon or the CO₂-dominated Martian atmosphere. <a href="https://www.esa.int/Enabling_Support/Space_Engineering_Technology/Air-breathing_engine_precooler_achieves_record-breaking_Mach_5_performance">ESA precooler report</a>.</p>
+<h2 id="section-11">11. Exotic engines: real physics, very different readiness</h2>
+<p>“Alternative to chemical propulsion” does not necessarily mean “non-rocket.” Nuclear thermal, fusion and antimatter engines are rockets when they expel reaction mass; the <a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ideal-rocket-equation/">rocket equation</a> still applies.</p>
+<div aria-label="Scrollable comparison table" class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What changes?</th>
+<th>Evidence tier / useful job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nuclear thermal</td>
+<td>Fission heats propellant directly</td>
+<td>Significant Rover/NERVA ground-test heritage; suited to studying high-thrust in-space stages. Surface use adds major contamination and operating constraints.</td>
+</tr>
+<tr>
+<td>Nuclear electric</td>
+<td>Reactor powers electric thrusters</td>
+<td>Separately established reactor and electric-thruster principles; integrated vehicle power, heat rejection and mass must close. Patient in-space freight, not a drop-in surface launcher.</td>
+</tr>
+<tr>
+<td>Ion / Hall / plasma</td>
+<td>Electrical energy accelerates expelled material</td>
+<td>Operational electric-propulsion heritage; high exhaust velocity generally trades against thrust for available power. A plasma label alone does not establish a new performance class.</td>
+</tr>
+<tr>
+<td>Nuclear pulse / Orion</td>
+<td>Repeated external pulses push a vehicle</td>
+<td>Known nuclear physics and historical engineering studies; no qualified full transport vehicle. Surface operation brings severe fallout and radiation problems.</td>
+</tr>
+<tr>
+<td>Fusion</td>
+<td>Fusion energy couples into exhaust</td>
+<td>Advanced engine concepts; a useful integrated spacecraft engine has not been established by the cited study. Fuel reaction, repetition rate, shielding, nozzle and vehicle mass all matter.</td>
+</tr>
+<tr>
+<td>Antimatter / catalysed concepts</td>
+<td>Annihilation supplies energy or triggers other reactions</td>
+<td>Underlying particle physics established; propulsion-scale production, storage and coupling unresolved.</td>
+</tr>
+<tr>
+<td>Solar sail</td>
+<td>Sunlight transfers momentum</td>
+<td>Flight heritage; useful only where illumination and trajectory permit, with very low acceleration.</td>
+</tr>
+<tr>
+<td>Electric / magnetic sails</td>
+<td>External plasma or fields exchange momentum</td>
+<td>Distinct concepts with different evidence; do not inherit solar-sail maturity. Require a suitable environment and large effective interaction area.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Primary references: <a href="https://ntrs.nasa.gov/archive/nasa/casi.ntrs.nasa.gov/20140008777.pdf">NASA nuclear thermal stage study</a>, <a href="https://www.nasa.gov/space-technology-mission-directorate/tdm/space-nuclear-propulsion/">NASA nuclear thermal/electric distinction</a>, <a href="https://www.jpl.nasa.gov/nmp/ds1/tech/sep.html">JPL Deep Space 1 ion propulsion</a>, <a href="https://ntrs.nasa.gov/archive/nasa/casi.ntrs.nasa.gov/20000096503.pdf">NASA nuclear-pulse review</a>, <a href="https://www.nasa.gov/general/the-fusion-driven-rocket-nuclear-propulsion-through-direct-conversion-of-fusion-energy/">NASA Fusion Driven Rocket concept</a>, <a href="https://home.web.cern.ch/science/physics/antimatter/">CERN antimatter explanation</a>, <a href="https://www.nasa.gov/smallsat-institute/sst-soa/in-space_propulsion/">NASA in-space propulsion survey</a>.</p>
+<p>For an ideal electrically accelerated exhaust, <strong>F ≈ 2ηP/vₑ</strong>. At an assumed 1 MW input, 60% efficiency and 30 km/s exhaust speed, thrust is only <strong>40 N</strong>—well below the weight of a tonne on any of the three bodies. This is an author example explaining why an efficient orbital freight engine can be a poor liftoff engine. Low thrust can slowly raise an orbit once the vehicle is already in free fall.</p>
+<h2 id="section-12">12. Speculative physics: include, but do not promote to capability</h2>
+<p><strong>Reactionless drives, EMDrive and inertia/gravity manipulation:</strong> no verified useful propulsion capability is established here. Improved EMDrive measurements reported no anomalous thrust and investigated false positives. Sails and tethers are different because their external momentum exchange can be identified. <a href="https://link.springer.com/article/10.1007/s12567-021-00385-1">Tajmar, Neunzig and Weikert's measurements</a>.</p>
+<p><strong>Warp metrics and traversable-wormhole shortcuts:</strong> mathematical spacetime models are not manufactured engines. A metric must still have a physically realizable source, formation/control mechanism and acceptable energy conditions; the existence of equations does not establish any of these. Warp energy-condition analyses underline that boundary. These concepts belong to speculative discussion and conflict with treating the setting's known-physics constraint as an engineering promise. <a href="https://arxiv.org/abs/2105.03079">Santiago, Schuster and Visser on warp metrics</a>, <a href="https://authors.library.caltech.edu/records/m644f-tbz27">Morris, Thorne and Yurtsever on wormholes</a>.</p>
+<p>This category differs from fusion or antimatter propulsion: their energy-releasing physics is observed, while an integrated engine remains unproven. Evidence tiers refer to <strong>the claimed transport system</strong>, not the most impressive experiment sharing one word in its name.</p>
+<h2 id="section-13">13. Provisional 2081 shortlist</h2>
+<div aria-label="Scrollable comparison table" class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Job</th>
+<th>First comparison to develop</th>
+<th>Alternative worth retaining</th>
+<th>Main gate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Earth crew and fragile modules</td>
+<td>Chemical launch baseline, including reusable architectures</td>
+<td>Launch assistance, beamed thermal or future tether assistance</td>
+<td>Full ascent, survivable loads, abort and insertion; no new system selected</td>
+</tr>
+<tr>
+<td>Earth rugged cargo</td>
+<td>Chemical baseline versus magnetic/rotary assist</td>
+<td>Elevated electromagnetic architectures</td>
+<td>Atmospheric exit, hardware lifetime, upper stage and sustained throughput</td>
+</tr>
+<tr>
+<td>Moon bulk material export</td>
+<td>Linear electromagnetic launcher plus capture chain</td>
+<td>Centrifuge, lunar elevator or rotating tether</td>
+<td>Mines → packaging → launch → safe destination delivery, including failed shots</td>
+</tr>
+<tr>
+<td>Moon people and finished modules</td>
+<td>Controlled-thrust vehicle baseline</td>
+<td>Low-acceleration track/elevator route</td>
+<td>Gentle acceleration implies large infrastructure; also provide landing and return</td>
+</tr>
+<tr>
+<td>Mars surface departure</td>
+<td>Chemical baseline versus electromagnetic assistance</td>
+<td>Longer-term elevator/tether architecture</td>
+<td>Atmospheric transit, power, site, destination geometry and bootstrap mass</td>
+</tr>
+<tr>
+<td>Earth–Moon industrial freight after launch</td>
+<td>Electric versus chemical/nuclear-thermal transfer</td>
+<td>Beamed energy and momentum exchange</td>
+<td>Time, total power/thermal mass, capture and route-specific mission budgets</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are <strong>author recommendations for further study</strong>, not a forecast of technology deployment by 2081. Electricity, specific impulse and launch speed alone cannot rank system economics. The freight mix and yearly demand determine whether expensive infrastructure can justify itself.</p>
+<p>For the toyline, a lunar cargo accelerator could create a distinct industrial site: packet preparation, a carrier loading station, launch track, power/storage equipment and a receiving tug. That is a creative implication, not a Wave 1 addition. People and finished containers can continue to use separate vehicles while bulk material follows a different route.</p>
+<h2 id="section-14">14. Explorer, decision tree and next work</h2>
+<p>The <a href="./escaping-gravity-wells.prototype.html">single-file explorer</a> exposes body, speed reference, acceleration, package mass, assumed efficiency, track length and payload class. Free play and guided comparisons show <strong>Moon → Earth</strong>, <strong>cargo → people</strong>, and <strong>the orbit trap</strong>. Its radius and track results are kinematic bounds; it does not size tethers, elevators, active structures, thermal protection or engines. The “200 km circular speed” option deliberately shows a reference speed, not an orbit-delivery calculation.</p>
+<p><strong>Prototype status:</strong> throwaway, no persistence, verdict pending creator review. Once it answers its question, capture the verdict and preserve the prototype on a throwaway branch with a pointer from the implementation record. No validated launch decision exists yet, so no prototype result is promoted into the fleet designs.</p>
+<p><strong>Settled research tree:</strong> three departure bodies → four separate transport jobs; broad concept survey → evidence tiers; two payload classes → transparent package-level physics; deliverables → cited study and explorer linked from Studies. The creator confirmed this entire research brief on 5 December 2026.</p>
+<p><strong>Future architecture tree:</strong> choose a cargo route and annual demand → define package and allowable loads → select launch/transfer/capture candidates → size power, storage and construction deliveries → assess maintenance, recovery and failed-shot handling → compare complete service economics. These are future design choices, not hidden assumptions needed to read this survey.</p>
+<p>The next useful numerical case is <strong>a lunar mine delivering standardized material packets to a specified Earth–Moon receiving orbit</strong>, compared against the same material carried by conventional vehicles. Specify throughput, package fraction, destination, dispersion, catcher loads and catcher reboost before attempting a cost ranking. Export to an Earth–Moon collection site and final delivery to Crossroads in LEO should be separate mission legs.</p>
+<h2 id="section-15">15. Evidence and limits</h2>
+<p>The <a href="#source-dossier">evidence dossier</a> retains additional primary sources and cautions. Evidence categories used here are: <strong>operational transport heritage</strong>, <strong>component/suborbital/ground demonstration</strong>, <strong>unbuilt engineering concept using established physics</strong>, and <strong>speculative or unsupported propulsion physics</strong>. A proposal may contain components in several categories.</p>
+<p>Historical source dates are preserved; an old projected service date is not a current achievement. No operational orbital launch service was verified here for centrifugal launch, StarTram, launch loops, orbital rings or space elevators. This describes the evidence reviewed, rather than claiming an exhaustive search has proved their absence. No present-day commercial, regulatory or cost claims are needed for the 2081 comparisons.</p>
+<details id="source-dossier"><summary>Read the primary-source evidence dossier</summary><h1>Escaping gravity wells — primary-source evidence dossier</h1>
+<p>Research snapshot: <strong>5 December 2026</strong>. Supporting evidence for a new Crossroads 2081 study, not a choice of fleet propulsion or an accepted change to the setting. Earth, Moon and Mars are comparison environments. Sources below distinguish demonstrated hardware from proposed integrated systems. Historical schedules and cost estimates remain historical author claims.</p>
+<h2>Physics that the comparison must preserve</h2>
+<p><strong>Surface launch</strong>, <strong>orbital insertion</strong>, <strong>escape</strong>, and <strong>in-space transfer</strong> are separate jobs. A ballistic shot can reach space and still return to the surface. In an ideal two-body model, an unpowered trajectory launched at a surface point passes through that point again unless it escapes or encounters something; a bound orbit with safe periapsis normally requires a later impulse, a catcher, or continuous infrastructure. Escape from the Moon does not imply escape from Earth or arrival at a useful destination. <a href="https://spsweb.fltops.jpl.nasa.gov/portaldataops/mpg/MPG_Docs/MPG%20Book/Release/Chapter7-OrbitalMechanics.pdf">JPL orbital mechanics manual, chapter 7</a>.</p>
+<p>Useful ideal relations, with μ the body's gravitational parameter and r distance from its centre:</p>
+<ul>
+<li>Circular speed: <code>v_c = sqrt(μ/r)</code>.</li>
+<li>Local escape speed: <code>v_e = sqrt(2μ/r)</code>.</li>
+<li>Specific orbital energy: <code>ε = v²/2 − μ/r</code>; escape in this model requires ε ≥ 0.</li>
+<li>A prograde impulsive escape burn from circular orbit costs <code>(sqrt(2)−1)v_c</code>, rather than the full local escape speed. Low-thrust spirals do not follow this impulsive budget.</li>
+</ul>
+<p>Escape velocity is a local ballistic energy condition, not a speed that every powered vehicle must instantaneously attain during a slow climb. <a href="https://spsweb.fltops.jpl.nasa.gov/portaldataops/mpg/MPG%20Book/Release/Chapter7-OrbitalMechanics.pdf">JPL manual</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Body</th>
+<th style="text-align:right">Approximate surface gravity</th>
+<th style="text-align:right">Surface escape speed</th>
+<th>Launch environment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Earth</td>
+<td style="text-align:right">9.8 m/s²</td>
+<td style="text-align:right">11.2 km/s</td>
+<td>Dense atmosphere; strong heating/drag penalty for very fast low-altitude exit</td>
+</tr>
+<tr>
+<td>Moon</td>
+<td style="text-align:right">1.6 m/s²</td>
+<td style="text-align:right">2.4 km/s</td>
+<td>Negligible atmosphere; low speed makes electromagnetic material export especially interesting</td>
+</tr>
+<tr>
+<td>Mars</td>
+<td style="text-align:right">3.7 m/s²</td>
+<td style="text-align:right">5.0 km/s</td>
+<td>Thin atmosphere, still requiring an aerodynamic/thermal model</td>
+</tr>
+</tbody>
+</table>
+<p>Numerical values: <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/">NASA planetary fact sheet</a>, <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/planetfact_notes.html">definition of escape velocity</a>. The launch implications are author inference from these conditions, not NASA vehicle endorsements. More precise Mars values are 3.73 m/s² mean gravity and 5.03 km/s escape speed. <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html">Mars fact sheet</a>.</p>
+<p>For externally accelerated payloads, elementary constant-acceleration kinematics gives <code>L = v²/(2a)</code> and <code>t = v/a</code>; kinetic energy is <code>E = mv²/2</code>. For centrifuges <code>a = v²/R</code>. These are <strong>illustrative screening calculations</strong>, excluding gravity along the track, drag, curvature, jerk, launcher carriage mass, losses and infrastructure. “g” in payload examples should mean standard Earth gravity, 9.80665 m/s², on every body.</p>
+<p>At 2.4 km/s and 100 g, a straight accelerator needs about 2.94 km; at 3 g it needs 97.9 km. A 1 t accelerated package at that speed carries 2.88 GJ, or 0.80 MWh, of kinetic energy. At 8 km/s these become 32.6 km, 1,088 km and 32 GJ/8.89 MWh respectively. A 50 m centrifuge radius at 2 km/s produces about 8,158 g. A payload's mass does not alter these ideal acceleration lengths; it changes energy and structural forces. Three g is a comparison setting, <strong>not human-rating approval</strong>.</p>
+<p>Rocket alternatives also need proper labels. Nuclear thermal, fusion and antimatter engines remain rockets if they expel reaction mass. The ideal rocket equation is <code>Δv = g₀ Isp ln(m₀/mf)</code>; external launch infrastructure can reduce the onboard Δv obligation but does not erase the remaining mission. <a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ideal-rocket-equation/">NASA Glenn ideal rocket equation</a>.</p>
+<h2>Mechanical and electromagnetic launch</h2>
+<h3>Centrifuge / SpinLaunch</h3>
+<p>SpinLaunch's own <strong>Flight Test 8</strong>, dated 22 April 2022, describes a 3 m vehicle released at more than 1,000 mph. <strong>Flight Test 10</strong>, 27 September 2022, carried partner payloads from NASA, Airbus US, Cornell and Outpost; the company reports recovery after prior high-g qualification. These are first-party suborbital demonstrations and selected-component survival evidence. They do not prove universal satellite compatibility, a crew-capable launcher, or orbital delivery. <a href="https://www.youtube.com/watch?v=qEVD9k2GLXk">Company Test 8 record</a>, <a href="https://www.youtube.com/watch?v=M_50TM3OeEw">company Test 10 record</a>.</p>
+<p>A preserved company orbital-system page describes a velocity boost and reduced fuel use, with an old planned 2025 service date. Treat its multipliers as developer projections and its schedule as stale, not achievements. The architecture is a launch assist: orbital insertion and additional velocity remain necessary. <a href="https://project-spinlaunch.webflow.io/orbital">Company orbital overview</a>.</p>
+<p>The centrifuge's compact footprint is purchased with extreme radial acceleration and rotor/release engineering. Fragile assemblies, liquids, pressure vessels and crew require separate qualification. The Moon removes atmosphere but does not remove acceleration or release loads. This paragraph is engineering inference from the kinematics, not a measured SpinLaunch rating.</p>
+<h3>Mass driver, coilgun, railgun and StarTram</h3>
+<p>The 1977 Heppenheimer paper describes a magnetically levitated tracked launcher, precision Moon-to-L5 trajectories and a receiving catcher. Thus the original architecture studied the <strong>destination and capture system</strong>, not merely departure speed. <a href="https://ntrs.nasa.gov/citations/19770052951">NTRS abstract and bibliographic record</a>. A later lunar transportation report targets roughly 2,400 m/s packet launch. <a href="https://ntrs.nasa.gov/api/citations/19910073677/downloads/19910073677.pdf">A Lunar Mass Transportation System</a>.</p>
+<p>NASA's historical space-resource study discusses linear accelerators, levitated reusable buckets, and a lunar quenchgun concept launching oxygen tanks toward 100 km lunar orbit. These are engineering studies; their payload and economic assumptions are not operational ratings. Railguns use conductive rail/armature current paths; coil-driven systems avoid that particular sliding electrical contact. Both still face switching, thermal, structural and trajectory-control constraints. <a href="https://www.nss.org/settlement/nasa/spaceresvol2/electromag.html">NASA Space Resources, electromagnetic launch chapter, preserved copy</a>.</p>
+<p><strong>StarTram:</strong> Powell, Maise and Rather's 2010 proposal accelerates vehicles to ≥8 km/s in evacuated tunnels. Its Gen-1 reference uses a 100 km tunnel, high-terrain exit and a <strong>~0.5 km/s rocket insertion burn</strong>. Gen-2 proposes a magnetically supported elevated exit for lower-acceleration passenger transport. These are author calculations, not a built launcher. An evacuated tube does not solve atmosphere at the exit; the proposal's window and heating assumptions are critical. Historical cost, throughput and 2020 operation claims should not be carried forward as verified facts. <a href="https://maglaunch.com/upload/StarTram2010.pdf">Authors' 2010 paper</a>.</p>
+<h3>Guns and light-gas launchers</h3>
+<p>NASA operates two-stage light-gas guns for hypervelocity impact testing: compressed light gas accelerates a sabot/projectile into an evacuated target chamber. This demonstrates high-speed projectiles, not space transportation or intact human-scale payloads. <a href="https://www.nasa.gov/centers-and-facilities/white-sands/two-stage-light-gas-guns/">NASA White Sands facility description</a>. LLNL's SHARP was explicitly investigated as a step toward launch; it remains a distinct engineering proposal from a successful orbital system. <a href="https://digital.library.unt.edu/ark:/67531/metadc1279919/">LLNL Energy &amp; Technology Review, July 1993, institutional report archive</a>.</p>
+<h2>Tethers and dynamically supported infrastructure</h2>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Primary evidence</th>
+<th>What remains to establish</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Earth space elevator</td>
+<td>Edwards' NIAC study investigates a rotating tether through geostationary altitude. <a href="https://www.niac.usra.edu/studies/472Edwards.html">NIAC study record</a></td>
+<td>Continuous tether strength per density, manufacture, defects, debris survival, deployment, climber power and dynamic control at full scale. A short climber or exceptional small material sample is not an Earth elevator.</td>
+</tr>
+<tr>
+<td>Lunar space elevator</td>
+<td>Pearson et al.'s 2005 Phase I report proposes a tether balanced about Earth–Moon L1 or L2 using existing high-strength composites, plus climbers and transfer vehicles. <a href="https://www.niac.usra.edu/files/studies/final_report/1032Pearson.pdf">Original report</a></td>
+<td>Extremely long tether manufacture, deployment, lifetime and autonomous control. Easier material demands do not mean a completed engineering system. Polar mines also need transport to the anchor.</td>
+</tr>
+<tr>
+<td>Momentum-exchange tether / skyhook / rotovator</td>
+<td>NASA describes tether deployment and electrodynamic flight heritage. <a href="https://ntrs.nasa.gov/api/citations/19980151073/downloads/19980151073.pdf">Affordable In-Space Transportation</a></td>
+<td>Repeated high-speed payload capture/release at useful scale, survivable tether, collision control and reboost. Payload momentum comes from the tether's spin/orbit; it must be restored by propulsion, electrodynamic interaction where available, or appropriately balanced traffic.</td>
+</tr>
+<tr>
+<td>Launch loop</td>
+<td>Lofstrom's 2009 paper proposes a fast moving rotor supporting a high-altitude acceleration track. <a href="https://www.orionsarm.com/fm_store/launchloop.pdf">Author paper, preserved copy</a></td>
+<td>Full dynamic support, startup, control, rotor containment, energy management and failure behavior. A magnetic accelerator demonstration does not demonstrate the supported loop.</td>
+</tr>
+<tr>
+<td>Orbital ring</td>
+<td>Birch's 1982 paper proposes orbiting mass and electromagnetic stationary support points with hanging access cables. <a href="https://nss.org/wp-content/uploads/Orbital-Rings.pdf">Original JBIS paper, preserved copy</a></td>
+<td>Global construction, continuous operation, control, repairs and failure containment. Ascending a cable provides access to altitude; an orbital-speed injection mechanism is still part of the transport architecture.</td>
+</tr>
+</tbody>
+</table>
+<p>Lunar elevators should not be illustrated as a miniature Earth geostationary elevator. Their balancing environment and trajectory connections are different. “Skyhook” is historically overloaded; define whether the study means a rotating momentum-exchange tether or a stationary support riding an orbital ring. These are terminology recommendations, not new accepted glossary entries.</p>
+<h2>Beamed energy and atmospheric alternatives</h2>
+<p><strong>Laser thermal / Lightcraft:</strong> beam energy heats air or onboard propellant to create thrust; this differs from photon-pressure sails. NASA's historical overview documents a laser-powered Lightcraft reaching 125 ft with a 10 kW laser. A separately published author account reports a 50.6 g, 12.2 cm vehicle reaching 71 m in October 2000. Neither is an orbital launch. <a href="https://ntrs.nasa.gov/api/citations/20010088172/downloads/20010088172.pdf">NASA advanced propulsion overview</a>, <a href="https://www.jstage.jst.go.jp/article/lsj/34/6/34_423/_article/-char/en">Myrabo's experimental history</a>.</p>
+<p><strong>Microwave thermal:</strong> Parkin's thesis combines thruster experiments with a proposed launch architecture; the NASA-hosted later paper documents the research and millimetre-wave launch program. Central uncertainties include beam generation and tracking, atmospheric propagation/weather, absorber temperature, propellant storage and integrated flight performance. <a href="https://thesis.caltech.edu/2405/">Caltech thesis</a>, <a href="https://ntrs.nasa.gov/archive/nasa/casi.ntrs.nasa.gov/20170009162.pdf">Microwave Thermal Propulsion paper</a>.</p>
+<p><strong>Air launch / airbreathing:</strong> starting from an aircraft offers altitude and some speed, but does not supply most orbital velocity. SABRE proposes airbreathing operation followed by rocket operation, so it remains chemical propulsion while reducing carried oxidizer during atmospheric flight. ESA reports a precooler test under Mach-5-equivalent conditions; that was a heat-exchanger test, not a Mach 5 flight or integrated orbital engine demonstration. <a href="https://www.esa.int/Enabling_Support/Space_Engineering_Technology/Air-breathing_engine_precooler_achieves_record-breaking_Mach_5_performance">ESA test account</a>, <a href="https://www.gov.uk/government/publications/synergetic-air-breathing-rocket-engine-sabre-programme-evaluation-report-2022/synergetic-air-breathing-rocket-engine-sabre-programme-evaluation-report-2022">UK Space Agency 2022 program evaluation</a>. Oxygen-consuming airbreathing cycles are not directly portable to the Moon or CO₂-dominated Martian atmosphere.</p>
+<h2>Alternative onboard propulsion and the speculative boundary</h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Evidence and appropriate interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nuclear thermal rocket</td>
+<td>Fission heats propellant directly. Rover/NERVA produced substantial ground-test heritage; NASA's later stage work discusses &gt;900 s potential. Ground testing establishes a stronger basis than a paper engine but is not a flown modern stage. High thrust makes it different from nuclear electric propulsion. <a href="https://ntrs.nasa.gov/archive/nasa/casi.ntrs.nasa.gov/20140008777.pdf">NASA Nuclear Cryogenic Propulsion Stage paper</a></td>
+</tr>
+<tr>
+<td>Nuclear pulse / Orion</td>
+<td>External pulses couple energy/momentum to a pusher arrangement. NASA's historical review documents the studies and later variants. Known nuclear physics does not establish a qualified full vehicle, and surface operation introduces fallout and radiological constraints. <a href="https://ntrs.nasa.gov/archive/nasa/casi.ntrs.nasa.gov/20000096503.pdf">Schmidt, Bonometti &amp; Morton, 2000</a></td>
+</tr>
+<tr>
+<td>Electric propulsion: ion, Hall, plasma variants</td>
+<td>High exhaust velocity trades against thrust and power-system mass; ideal jet power gives <code>F ≈ 2ηP/v_e</code>. A system with thrust below local weight cannot lift itself vertically from rest; it can still accumulate large Δv in orbit. <a href="https://www.jpl.nasa.gov/nmp/ds1/tech/sep.html">JPL Deep Space 1 ion propulsion</a>. These are in-space transport options, not interchangeable Earth launch engines.</td>
+</tr>
+<tr>
+<td>Solar / electric / magnetic sails</td>
+<td>Momentum is exchanged with sunlight, plasma or fields. Solar sailing has flight heritage; electric-sail and magnetic-sail proposals have different maturity and environmental dependencies. The umbrella is not evidence that every sail variant works at transport scale. <a href="https://www.nasa.gov/smallsat-institute/sst-soa/in-space_propulsion/">NASA in-space propulsion survey</a></td>
+</tr>
+<tr>
+<td>Laser photon sail</td>
+<td>A remote beam transfers momentum to a sail. Starshot's own concept discusses ultralight probes and potentially ~100 GW beam arrays, a conceptual scale very different from tonne-class cargo. This source is not proof of present program status or a practical surface launcher. <a href="https://breakthroughinitiatives.org/concept/3">Developer concept</a>. Perfect reflection gives <code>F=2P/c</code>: even an ideal 1 GW intercepted beam gives only ~6.67 N.</td>
+</tr>
+<tr>
+<td>Fusion rocket</td>
+<td>Fusion energy is real; a flight engine's ignition, repetition, net useful exhaust, shielding and mass remain separate achievements. NASA's NIAC Fusion Driven Rocket study proposes direct coupling into propellant to limit electric conversion and radiator burdens. It is an advanced concept, not a demonstrated integrated fusion spacecraft. <a href="https://www.nasa.gov/general/the-fusion-driven-rocket-nuclear-propulsion-through-direct-conversion-of-fusion-energy/">NIAC report overview</a></td>
+</tr>
+<tr>
+<td>Antimatter / antimatter-catalysed propulsion</td>
+<td>Annihilation is established physics; affordable fuel production, bulk storage and useful energy/momentum coupling are unresolved. CERN's own production figures illustrate the gap between particle experiments and propulsion quantities. <a href="https://home.web.cern.ch/science/physics/antimatter/">CERN antimatter explanation</a>. NASA's positron concept is a study, not a qualified engine. <a href="https://www.nasa.gov/general/radioisotope-positron-propulsion/">NIAC concept</a></td>
+</tr>
+<tr>
+<td>Reactionless cavity drives</td>
+<td>Evidence does not justify a working drive. Tajmar, Neunzig and Weikert found no anomalous EMDrive thrust in improved measurements and identified false-positive mechanisms. Do not equate this category with sails/tethers that have an external momentum exchange. <a href="https://link.springer.com/article/10.1007/s12567-021-00385-1">Authors' peer-reviewed paper</a></td>
+</tr>
+<tr>
+<td>Warp / engineered gravity</td>
+<td>Mathematical spacetime proposals do not establish a propulsion mechanism, manufacturable stress-energy distribution, controllable bubble or experimental vehicle. Energy-condition problems persist in analyses; these belong in a speculative-physics appendix, not a known-physics 2081 capability table. <a href="https://arxiv.org/abs/2105.03079">Santiago, Schuster &amp; Visser, Generic warp drives violate the null energy condition</a></td>
+</tr>
+</tbody>
+</table>
+<h2>Research limits and useful next checks</h2>
+<p>This dossier deliberately gives no universal cost-per-kilogram ranking. Electricity cost is only one part of an installed transport service; utilization, carriage/packaging, site, maintenance, recovery, capture and orbit matching can reverse the result. No verified current operational orbital launch service was established here for centrifugal launch, StarTram, launch loops, orbital rings or space elevators. That is a limit of the evidence gathered, not an exhaustive registry search proving a negative.</p>
+<p>For any shortlisted 2081 scenario, specify: body/site; cargo or crew; accelerated package mass rather than payload alone; acceleration duration and direction; departure trajectory; destination and capture; net throughput; power and storage; installed mass and construction route; maintenance and failure recovery. A one-way high-g lunar ore exporter and a crew return system are different products even when both depart the same gravity well.</p>
+</details></article></main></body></html>
