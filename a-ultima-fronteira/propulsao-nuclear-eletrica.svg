@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2700" height="1200" viewBox="25 10 850 365" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">Do reator ao motor elétrico</title>
+<desc id="descricao">Um reator produz calor para um conversor, que fornece eletricidade a um motor elétrico. O calor residual é libertado por radiadores. O motor usa eletricidade para acelerar o propelente vindo de um depósito.</desc>
+<style>
+text { font:20px system-ui,sans-serif; fill:#203044 } .small { font-size:17px; fill:#536378 }
+.fluxo { stroke-dasharray:9 8; animation:fluir .8s linear infinite } .calor-espaco { animation:pulsar 1.4s ease-in-out infinite }
+@keyframes fluir { to { stroke-dashoffset:-17 } } @keyframes pulsar { 50% { opacity:.3 } }
+@media (prefers-reduced-motion:reduce) { .fluxo,.calor-espaco { animation:none } }
+</style>
+<defs>
+<marker id="quente" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d65336"/></marker>
+<marker id="eletrico" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#2675bd"/></marker>
+<marker id="gas" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#727c91"/></marker>
+</defs>
+<rect width="900" height="400" rx="18" fill="#f5f8fb"/>
+<text x="450" y="39" text-anchor="middle" style="font-size:23px;font-weight:700">Do reator ao motor elétrico</text>
+<!-- Componentes principais -->
+<rect x="40" y="150" width="145" height="95" rx="14" fill="#ffe4bd" stroke="#d58b39" stroke-width="3"/>
+<circle cx="112" cy="182" r="17" fill="#e89558" stroke="#ba6236" stroke-width="2"/>
+<text x="112" y="225" text-anchor="middle" font-weight="700">Reator</text>
+<rect x="292" y="150" width="155" height="95" rx="14" fill="#e5e9f4" stroke="#788ba8" stroke-width="3"/>
+<circle cx="369" cy="182" r="18" fill="none" stroke="#647b9a" stroke-width="4"/><path d="M369 168 v28 M355 182 h28" stroke="#647b9a" stroke-width="3"/>
+<text x="369" y="225" text-anchor="middle" font-weight="700">Conversor</text>
+<rect x="620" y="150" width="155" height="95" rx="14" fill="#dceeff" stroke="#5596ce" stroke-width="3"/>
+<text x="697" y="187" text-anchor="middle" font-weight="700">Motor</text><text x="697" y="211" text-anchor="middle" font-weight="700">elétrico</text>
+<!-- Fluxos -->
+<path class="fluxo" d="M185 197 H285" fill="none" stroke="#d65336" stroke-width="5" marker-end="url(#quente)"/>
+<text x="235" y="181" text-anchor="middle" class="small">Calor</text>
+<path class="fluxo" d="M447 197 H613" fill="none" stroke="#2675bd" stroke-width="5" marker-end="url(#eletrico)"/>
+<text x="530" y="181" text-anchor="middle" class="small" style="fill:#2675bd">Eletricidade</text>
+<rect x="310" y="282" width="120" height="52" rx="8" fill="#dcebf0" stroke="#759ca8" stroke-width="3"/>
+<path d="M327 291 v34 M345 291 v34 M363 291 v34 M381 291 v34 M399 291 v34 M417 291 v34" stroke="#88afba" stroke-width="5"/>
+<path class="fluxo" d="M369 245 V277" fill="none" stroke="#d65336" stroke-width="4" marker-end="url(#quente)"/>
+<text x="369" y="356" text-anchor="middle" class="small">Radiadores</text>
+<g class="calor-espaco" stroke="#d65336" stroke-width="3" fill="none" marker-end="url(#quente)"><path d="M307 299 h-40"/><path d="M307 317 h-40"/></g>
+<text x="258" y="294" text-anchor="end" class="small" style="fill:#d65336">Calor para</text><text x="258" y="316" text-anchor="end" class="small" style="fill:#d65336">o espaço</text>
+<rect x="612" y="61" width="170" height="58" rx="20" fill="#e7edf4" stroke="#8795a7" stroke-width="3"/>
+<text x="697" y="87" text-anchor="middle" class="small">Depósito de</text><text x="697" y="108" text-anchor="middle" class="small">propelente</text>
+<path class="fluxo" d="M697 119 V144" fill="none" stroke="#727c91" stroke-width="4" marker-end="url(#gas)"/>
+<path class="fluxo" d="M775 197 H850" fill="none" stroke="#727c91" stroke-width="5" marker-end="url(#gas)"/>
+<text x="810" y="178" text-anchor="middle" class="small">Feixe</text>
+</svg>

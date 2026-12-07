@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Três motores, quanto propelente?</title>
+<style>
+:root { font-family: system-ui, sans-serif; color: #172d35; background: #f3f6f3; color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 20px; }
+main { max-width: 720px; margin: auto; padding: clamp(20px, 4vw, 36px); border: 1px solid #d5e0dc; border-radius: 18px; background: #fff; }
+.eyebrow { color: #087c71; font-size: .75rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+h1 { margin: .4rem 0; font-size: clamp(1.7rem, 5vw, 2.4rem); line-height: 1.1; }
+p { line-height: 1.5; }
+.intro { color: #4a6066; }
+.control { background: #edf3f1; padding: 17px 20px; border-radius: 12px; margin: 22px 0; }
+label { font-weight: 700; }
+.label-row { display: flex; justify-content: space-between; gap: 12px; }
+output { color: #087c71; font-weight: 750; white-space: nowrap; }
+input { width: 100%; accent-color: #087c71; margin: 14px 0 0; }
+.scale { display: flex; justify-content: space-between; font-size: .8rem; color: #607278; }
+.comparison { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.engine { background: #f5f8f6; padding: 16px; border-radius: 12px; }
+h2 { font-size: 1rem; margin: 0 0 4px; }
+.engine p { margin: 0; color: #52686d; font-size: .86rem; }
+.tank { height: 160px; max-width: 105px; margin: 16px auto; display: flex; align-items: flex-end; border: 3px solid #acbdb7; border-radius: 14px 14px 20px 20px; background: white; overflow: hidden; }
+.fill { width: 100%; background: #e38a4a; transition: height .2s ease; }
+.nuclear .fill { background: #079b87; }
+.electric .fill { background: #6878c7; }
+.axis { display: flex; justify-content: space-between; color: #52686d; font-size: .82rem; margin: 10px 0 0; gap: 8px; }
+.amount { display: block; font-size: clamp(1.2rem, 4vw, 1.7rem); font-weight: 750; line-height: 1.15; }
+.caption { display: block; color: #52686d; font-size: .85rem; margin-top: 4px; }
+.insight { padding: 14px 16px; border-left: 4px solid #079b87; background: #edf8f4; border-radius: 0 8px 8px 0; font-weight: 650; }
+.note { color: #52686d; font-size: .85rem; }
+a { color: #086e66; }
+@media (max-width: 500px) { body { padding: 8px; } .comparison { gap: 6px; } .engine { padding: 9px; } .engine p { font-size: .75rem; } h2 { font-size: .85rem; } .tank { height: 130px; } .amount { font-size: 1.05rem; } }
+@media (prefers-reduced-motion: reduce) { .fill { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Propulsão no espaço · interativo</div>
+  <h1>Três motores, quanto propelente?</h1>
+  <p class="intro">Três motores, a mesma manobra e a mesma nave no final. Arrasta o controlo para ver como muda a quantidade de propelente necessária.</p>
+  <div class="control">
+    <div class="label-row"><label for="delta">Variação de velocidade</label><output id="delta-value" for="delta">4,5 km/s</output></div>
+    <input id="delta" type="range" min="0" max="10" step="0.5" value="4.5">
+    <div class="scale"><span>0 km/s</span><span>10 km/s</span></div>
+  </div>
+  <div class="comparison" aria-label="Comparação de propelente" aria-live="polite" aria-atomic="true">
+    <section class="engine"><h2>Motor químico</h2><p>Exemplo: 450 segundos de impulso específico</p><div class="tank" aria-hidden="true"><div class="fill" id="chemical-fill"></div></div><strong class="amount" id="chemical"></strong><span class="caption">de propelente</span></section>
+    <section class="engine nuclear"><h2>Motor nuclear térmico</h2><p>Exemplo: 900 segundos de impulso específico</p><div class="tank" aria-hidden="true"><div class="fill" id="nuclear-fill"></div></div><strong class="amount" id="nuclear"></strong><span class="caption">de propelente</span></section>
+    <section class="engine electric"><h2>Motor elétrico</h2><p>Exemplo: 3 000 segundos de impulso específico</p><div class="tank" aria-hidden="true"><div class="fill" id="electric-fill"></div></div><strong class="amount" id="electric"></strong><span class="caption">de propelente</span></section>
+  </div>
+  <p class="axis"><span>Fundo: 0 toneladas</span><span id="axis-top"></span></p>
+  <p class="insight" id="insight"></p>
+  <p class="note">As colunas usam a mesma escala fixa de 0 a 90 toneladas; não representam o tamanho real dos depósitos. Nos três casos, a nave e a carga que restam após a manobra têm 10 toneladas. Os impulsos específicos são valores ilustrativos, não motores selecionados.</p>
+  <p class="note">É uma comparação idealizada: não inclui diferenças de massa dos motores, tanques e blindagem, reservas ou perdas. A propulsão elétrica pode ter uma força muito menor e precisar de mais tempo. O modelo não calcula a duração nem demonstra que a missão é viável. <a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ideal-rocket-equation/" target="_blank" rel="noopener noreferrer">Como funciona o cálculo · NASA</a>.</p>
+  <noscript>Ativa o JavaScript para explorar a comparação.</noscript>
+</main>
+<script>
+const delta = document.getElementById('delta');
+const fmt = new Intl.NumberFormat('pt-PT', { maximumFractionDigits: 1 });
+function update() {
+  const dv = Number(delta.value);
+  const values = [450, 900, 3000].map(isp => 10 * Math.expm1(dv * 1000 / (isp * 9.80665)));
+  const max = values[0];
+  const scale = 90;
+  document.getElementById('delta-value').textContent = `${fmt.format(dv)} km/s`;
+  document.getElementById('axis-top').textContent = `Topo: ${fmt.format(scale)} toneladas`;
+  ['chemical', 'nuclear', 'electric'].forEach((id, i) => {
+    document.getElementById(id).textContent = `${fmt.format(values[i])} toneladas`;
+    document.getElementById(`${id}-fill`).style.height = `${values[i] / scale * 100}%`;
+  });
+  document.getElementById('insight').textContent = dv ? `Neste exemplo, o motor nuclear térmico precisa de cerca de ${fmt.format((1 - values[1] / max) * 100)}% menos propelente do que o químico.` : 'Sem variação de velocidade, este modelo não consome propelente.';
+}
+delta.addEventListener('input', update);
+update();
+</script>
+</body>
+</html>
