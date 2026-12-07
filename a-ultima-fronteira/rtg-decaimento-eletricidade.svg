@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2700" height="1180" viewBox="35 15 825 365" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">Corte simplificado de um gerador de radioisótopos</title>
+<desc id="descricao">O plutónio-238 aquece os termopares. Estes produzem eletricidade, enquanto o calor restante passa para o exterior e é irradiado para o espaço. Setas vermelhas indicam calor libertado e setas azuis, eletricidade.</desc>
+<style>
+text { font: 20px system-ui, sans-serif; fill: #203044 }
+.small { font-size: 17px }
+.fluxo { stroke-dasharray: 8 8; animation: fluxo 0.8s linear infinite }
+.calor { animation: fluxo 0.8s linear infinite, pulsar 0.8s ease-in-out infinite }
+@keyframes fluxo { to { stroke-dashoffset: -16 } }
+@keyframes pulsar { 50% { opacity: 0.25 } }
+@media (prefers-reduced-motion: reduce) { .fluxo, .calor { animation: none } }
+</style>
+<defs>
+<marker id="calor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d43d35"/></marker>
+<marker id="azul" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#216bb9"/></marker>
+</defs>
+<rect width="900" height="400" rx="18" fill="#f5f8fb"/>
+<text x="450" y="38" text-anchor="middle" font-weight="700">Gerador termoelétrico de radioisótopos</text>
+<!-- Corte esquemático: fonte de calor, termopares e superfície exterior -->
+<rect x="258" y="90" width="384" height="195" rx="20" fill="#d9e3eb" stroke="#71879a" stroke-width="3"/>
+<rect x="292" y="112" width="316" height="151" rx="12" fill="#fff1dc" stroke="#bd8460" stroke-width="3"/>
+<path d="M315 122 v35 h30 v-35 m20 0 v35 h30 v-35 m20 0 v35 h30 v-35 m20 0 v35 h30 v-35 m20 0 v35 h30 v-35 m20 0 v35 h30 v-35" fill="none" stroke="#5d6682" stroke-width="7"/>
+<path d="M315 253 v-35 h30 v35 m20 0 v-35 h30 v35 m20 0 v-35 h30 v35 m20 0 v-35 h30 v35 m20 0 v-35 h30 v35 m20 0 v-35 h30 v35" fill="none" stroke="#5d6682" stroke-width="7"/>
+<rect x="318" y="166" width="264" height="44" rx="9" fill="#e99150" stroke="#bf602e" stroke-width="3"/>
+<text x="450" y="194" text-anchor="middle" font-weight="700">Plutónio-238</text>
+<text x="103" y="190" text-anchor="middle">Termopares</text><path d="M172 184 H302" stroke="#53687a" stroke-width="2"/>
+<!-- Calor que sai da superfície -->
+<g class="calor" fill="none" stroke="#d43d35" stroke-width="4" marker-end="url(#calor)">
+<path d="M345 87 V54"/><path d="M450 87 V54"/><path d="M555 87 V54"/>
+<path d="M345 288 V319"/><path d="M450 288 V319"/><path d="M555 288 V319"/>
+</g>
+<text x="570" y="70" class="small" style="fill:#d43d35">Calor para o espaço</text>
+<!-- Saída elétrica -->
+<path d="M607 143 H685 V194 H726" fill="none" stroke="#216bb9" stroke-width="3"/>
+<path class="fluxo" d="M685 194 H738" fill="none" stroke="#216bb9" stroke-width="5" marker-end="url(#azul)"/>
+<rect x="744" y="157" width="100" height="74" rx="9" fill="#dceeff" stroke="#5596ce" stroke-width="3"/>
+<path d="M794 169 l-12 21 h13 l-9 24 22 -29 h-14 l8 -16" fill="#216bb9"/>
+<text x="794" y="258" text-anchor="middle" class="small">Eletricidade</text>
+<text x="450" y="372" text-anchor="middle" class="small">O decaimento produz calor; os termopares convertem parte dele em eletricidade.</text>
+</svg>

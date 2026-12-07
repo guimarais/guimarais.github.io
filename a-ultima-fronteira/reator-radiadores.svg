@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2700" height="1125" viewBox="35 15 825 350" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">Do reator aos radiadores</title>
+<desc id="descricao">O reator aquece um fluido que transporta calor até ao conversor. O conversor produz eletricidade e transfere o calor restante para radiadores, que o libertam para o espaço. As linhas de retorno representam circuitos simplificados.</desc>
+<style>
+text { font: 20px system-ui, sans-serif; fill:#203044 } .small { font-size:17px; fill:#526579 }
+.fluxo { stroke-dasharray:10 9; animation:fluir 1s linear infinite }
+.calor-espaco { animation:pulsar 1.4s ease-in-out infinite }
+@keyframes fluir { to { stroke-dashoffset:-19 } } @keyframes pulsar { 50% { opacity:.3 } }
+@media (prefers-reduced-motion:reduce) { .fluxo,.calor-espaco { animation:none } }
+</style>
+<defs>
+<marker id="quente" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d65336"/></marker>
+<marker id="frio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#8498aa"/></marker>
+<marker id="eletricidade" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#2675bd"/></marker>
+</defs>
+<rect width="900" height="400" rx="18" fill="#f5f8fb"/>
+<text x="450" y="38" text-anchor="middle" font-weight="700">Do reator aos radiadores</text>
+<!-- Componentes -->
+<rect x="48" y="139" width="156" height="123" rx="15" fill="#ffe4bd" stroke="#d58b39" stroke-width="3"/>
+<circle cx="126" cy="183" r="24" fill="#e89558" stroke="#ba6236" stroke-width="3"/>
+<text x="126" y="237" text-anchor="middle" font-weight="700">Reator</text>
+<rect x="370" y="139" width="160" height="123" rx="15" fill="#e5e9f4" stroke="#788ba8" stroke-width="3"/>
+<circle cx="450" cy="184" r="25" fill="none" stroke="#647b9a" stroke-width="5"/>
+<path d="M450 163 v42 M429 184 h42" stroke="#647b9a" stroke-width="4"/>
+<text x="450" y="237" text-anchor="middle" font-weight="700">Conversor</text>
+<rect x="698" y="128" width="150" height="144" rx="12" fill="#dcebf0" stroke="#759ca8" stroke-width="3"/>
+<path d="M716 143 v114 M735 143 v114 M754 143 v114 M773 143 v114 M792 143 v114 M811 143 v114 M830 143 v114" stroke="#88afba" stroke-width="5"/>
+<text x="773" y="301" text-anchor="middle" font-weight="700">Radiadores</text>
+<!-- Circuitos: fluxo quente e retorno mais frio -->
+<path class="fluxo" d="M204 165 H364" fill="none" stroke="#d65336" stroke-width="5" marker-end="url(#quente)"/>
+<path class="fluxo" d="M370 238 H210" fill="none" stroke="#8498aa" stroke-width="4" marker-end="url(#frio)"/>
+<path class="fluxo" d="M530 165 H692" fill="none" stroke="#d65336" stroke-width="5" marker-end="url(#quente)"/>
+<path class="fluxo" d="M698 238 H536" fill="none" stroke="#8498aa" stroke-width="4" marker-end="url(#frio)"/>
+<text x="286" y="145" text-anchor="middle" class="small">Calor</text><text x="614" y="145" text-anchor="middle" class="small">Calor restante</text>
+<!-- Eletricidade e radiação -->
+<path class="fluxo" d="M450 139 V82 H597" fill="none" stroke="#2675bd" stroke-width="5" marker-end="url(#eletricidade)"/>
+<text x="610" y="88" class="small" style="fill:#2675bd">Eletricidade</text>
+<g class="calor-espaco" stroke="#d65336" stroke-width="4" fill="none" marker-end="url(#quente)"><path d="M728 124 V83"/><path d="M773 124 V83"/><path d="M818 124 V83"/></g>
+<text x="773" y="65" text-anchor="middle" class="small">Calor para o espaço</text>
+<path d="M77 350 h45" stroke="#d65336" stroke-width="4" marker-end="url(#quente)"/><text x="133" y="356" class="small">Calor transportado</text>
+<path d="M344 350 h45" stroke="#8498aa" stroke-width="4" marker-end="url(#frio)"/><text x="400" y="356" class="small">Retorno do fluido arrefecido</text>
+<path d="M668 350 h45" stroke="#2675bd" stroke-width="4" marker-end="url(#eletricidade)"/><text x="724" y="356" class="small">Eletricidade</text>
+</svg>

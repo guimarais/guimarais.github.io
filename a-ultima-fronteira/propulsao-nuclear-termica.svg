@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2700" height="960" viewBox="35 12 815 305" role="img" aria-labelledby="titulo descricao">
+  <title id="titulo">Propulsão nuclear térmica</title>
+  <desc id="descricao">O hidrogénio atravessa canais aquecidos pelo reator e expande-se na tubeira, saindo a alta velocidade. A nave é impulsionada no sentido oposto.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #203044; font-size: 20px }
+    .small { font-size: 17px; fill: #536378 }
+    .particle { animation: movimento 3s linear infinite, aquecimento 3s linear infinite; offset-path: path('M 125 165 L 570 165 L 815 165'); offset-rotate: 0deg }
+    .p2 { animation-delay: -0.5s } .p3 { animation-delay: -1s } .p4 { animation-delay: -1.5s } .p5 { animation-delay: -2s } .p6 { animation-delay: -2.5s }
+    @keyframes movimento { 0% { offset-distance: 0% } 70% { offset-distance: 42.75%; animation-timing-function: cubic-bezier(.33,.14,.67,.22) } 100% { offset-distance: 100% } }
+    @keyframes aquecimento { 0%, 45% { fill: #4198d0 } 70%, 100% { fill: #ef583d } }
+    @media (prefers-reduced-motion: reduce) { .particle { animation: none; display: none } }
+  </style>
+  <rect width="900" height="320" rx="18" fill="#f5f8fb"/>
+  <text x="450" y="32" text-anchor="middle" font-size="23" font-weight="700">Como funciona um motor nuclear térmico</text>
+  <rect x="43" y="120" width="140" height="90" rx="24" fill="#d9eefb" stroke="#4198d0" stroke-width="3"/>
+  <text x="113" y="158" text-anchor="middle" font-weight="600">Depósito</text><text x="113" y="181" text-anchor="middle" class="small">de hidrogénio</text>
+  <path d="M183 150 H300 M183 180 H300" fill="none" stroke="#6b7d8f" stroke-width="3"/>
+  <rect x="300" y="92" width="240" height="146" rx="10" fill="#ffe4bd" stroke="#d9903a" stroke-width="3"/>
+  <text x="420" y="120" text-anchor="middle" font-weight="700">Reator de fissão</text>
+  <path d="M300 150 H540 M300 180 H540" stroke="#c66d3a" stroke-width="3"/>
+  <text x="420" y="211" text-anchor="middle" class="small">O reator aquece o hidrogénio</text>
+  <path d="M540 150 H600 Q645 145 700 102 V228 Q645 185 600 180 H540" fill="#fff0dd" stroke="#9b6b50" stroke-width="3"/>
+  <text x="635" y="258" text-anchor="middle" font-weight="600">Tubeira</text>
+  <path d="M125 165 H815" stroke="#72899a" stroke-width="2" stroke-dasharray="5 8"/>
+  <g class="particle"><circle r="5"/></g><g class="particle p2"><circle r="5"/></g><g class="particle p3"><circle r="5"/></g><g class="particle p4"><circle r="5"/></g><g class="particle p5"><circle r="5"/></g><g class="particle p6"><circle r="5"/></g>
+  <path d="M765 116 H839 M839 116 l-10 -6 M839 116 l-10 6" fill="none" stroke="#d35c3c" stroke-width="3"/>
+  <text x="776" y="94" text-anchor="middle" class="small">Gás expelido</text>
+  <path d="M255 258 H120 M120 258 l10 -6 M120 258 l10 6" fill="none" stroke="#345c81" stroke-width="3"/>
+  <text x="190" y="286" text-anchor="middle" class="small">Impulso da nave</text>
+  <text x="450" y="310" text-anchor="middle" class="small">Esquema simplificado: o combustível nuclear permanece no reator.</text>
+</svg>

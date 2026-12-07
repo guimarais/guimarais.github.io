@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para onde vai o calor?</title>
+<style>
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #172d35; background: #f3f6f3; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 20px; }
+main { max-width: 760px; margin: auto; background: white; border: 1px solid #d5e0dc; border-radius: 18px; padding: clamp(20px, 4vw, 36px); }
+.eyebrow { color: #087c71; text-transform: uppercase; letter-spacing: .12em; font-weight: 750; font-size: .75rem; }
+h1 { margin: .4rem 0; font-size: clamp(1.7rem, 5vw, 2.4rem); line-height: 1.1; }
+p { line-height: 1.5; }
+.intro { color: #4a6066; margin-bottom: 1.6rem; }
+.controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px; }
+label { display: flex; justify-content: space-between; gap: 10px; font-weight: 700; }
+label output { color: #087c71; white-space: nowrap; }
+input[type=range] { width: 100%; accent-color: #087c71; margin: 14px 0 0; cursor: pointer; }
+.scale { display: flex; justify-content: space-between; color: #607278; font-size: .8rem; }
+.flow { margin-top: 28px; border-radius: 12px; background: #edf3f1; padding: 20px; }
+.flow-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.flow-heading strong { font-size: 1.4rem; }
+.bar { display: flex; height: 22px; overflow: hidden; border-radius: 20px; margin: 14px 0 20px; }
+.bar-electric { background: #079b87; }
+.bar-heat { background: #e38a4a; }
+.results { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.result { border-left: 4px solid #079b87; padding-left: 12px; }
+.result.heat { border-color: #e38a4a; }
+.result span, .result strong { display: block; }
+.result span { color: #435b60; font-size: .9rem; }
+.result strong { font-size: 1.25rem; margin-top: 4px; }
+.note { color: #52686d; font-size: .88rem; margin: 20px 0 0; }
+a { color: #086e66; }
+@media (max-width: 420px) { body { padding: 8px; } .results { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Energia no espaço · interativo</div>
+  <h1>Para onde vai o calor?</h1>
+  <p class="intro">Um reator produz calor. Uma parte transforma-se em eletricidade; o restante tem de ser rejeitado. Ajusta os valores para explorar o balanço.</p>
+  <div class="controls">
+    <div><label for="power">Eletricidade pretendida <output id="power-value" for="power">10 kW</output></label><input id="power" type="range" min="1" max="100" value="10" step="1"><div class="scale"><span>1 kW</span><span>100 kW</span></div></div>
+    <div><label for="efficiency">Eficiência de conversão <output id="efficiency-value" for="efficiency">25%</output></label><input id="efficiency" type="range" min="5" max="50" value="25" step="1"><div class="scale"><span>5%</span><span>50%</span></div></div>
+  </div>
+  <section class="flow" aria-label="Balanço de potência">
+    <div class="flow-heading"><span>Calor produzido</span><strong id="thermal">40 kW</strong></div>
+    <div class="bar" aria-hidden="true"><div class="bar-electric" id="electric-bar" style="width:25%"></div><div class="bar-heat" id="heat-bar" style="width:75%"></div></div>
+    <div class="results" aria-live="polite" aria-atomic="true"><div class="result"><span>Eletricidade útil</span><strong id="electric">10 kW</strong></div><div class="result heat"><span>Calor a rejeitar</span><strong id="waste">30 kW</strong></div></div>
+  </section>
+  <p class="note">Modelo simplificado em regime estacionário: calor produzido = eletricidade útil + calor residual. Assume que todo o calor entra no conversor e não inclui consumos auxiliares. A eletricidade usada a bordo também pode acabar por se transformar em calor. O cálculo não dimensiona radiadores nem representa um projeto específico.</p>
+  <p class="note">Para saber mais: <a href="https://beyondnerva.wordpress.com/fission-power-systems/power-conversion-systems/" target="_blank" rel="noopener noreferrer">conversão de energia</a> e <a href="https://beyondnerva.wordpress.com/fission-power-systems/heat-rejection-systems/" target="_blank" rel="noopener noreferrer">rejeição de calor</a>, Beyond NERVA.</p>
+  <noscript>Ativa o JavaScript para ajustar os valores; o exemplo inicial mostra 10 kW elétricos a 25% de eficiência.</noscript>
+</main>
+<script>
+const power = document.getElementById('power');
+const efficiency = document.getElementById('efficiency');
+const format = new Intl.NumberFormat('pt-PT', { maximumFractionDigits: 1 });
+function update() {
+  const electric = Number(power.value);
+  const percent = Number(efficiency.value);
+  const thermal = electric / (percent / 100);
+  document.getElementById('power-value').textContent = `${format.format(electric)} kW`;
+  document.getElementById('efficiency-value').textContent = `${percent}%`;
+  document.getElementById('thermal').textContent = `${format.format(thermal)} kW`;
+  document.getElementById('electric').textContent = `${format.format(electric)} kW`;
+  document.getElementById('waste').textContent = `${format.format(thermal - electric)} kW`;
+  document.getElementById('electric-bar').style.width = `${percent}%`;
+  document.getElementById('heat-bar').style.width = `${100 - percent}%`;
+}
+power.addEventListener('input', update);
+efficiency.addEventListener('input', update);
+update();
+</script>
+</body>
+</html>

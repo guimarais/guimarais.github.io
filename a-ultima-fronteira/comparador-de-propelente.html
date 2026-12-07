@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quanto propelente é preciso?</title>
+<style>
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #172d35; background: #f3f6f3; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 20px; }
+main { max-width: 760px; margin: auto; background: white; border: 1px solid #d5e0dc; border-radius: 18px; padding: clamp(20px, 4vw, 36px); }
+.eyebrow { color: #087c71; text-transform: uppercase; letter-spacing: .12em; font-weight: 750; font-size: .75rem; }
+h1 { margin: .4rem 0; font-size: clamp(1.7rem, 5vw, 2.4rem); line-height: 1.1; }
+p { line-height: 1.5; }
+.intro { color: #4a6066; margin-bottom: 1.5rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+label { display: block; font-size: .9rem; font-weight: 700; margin-bottom: 6px; }
+input, select { font: inherit; color: inherit; width: 100%; padding: 9px 10px; border: 1px solid #aebfba; border-radius: 7px; background: #fff; }
+input:focus-visible, select:focus-visible { outline: 3px solid #64bdb1; outline-offset: 2px; }
+small { display: block; color: #536b70; margin-top: 5px; }
+.engines { margin-top: 18px; }
+fieldset { min-width: 0; border: 1px solid #d5e0dc; border-radius: 10px; padding: 14px; }
+legend { font-weight: 750; padding: 0 5px; }
+fieldset label:not(:first-of-type) { margin-top: 12px; }
+.result { margin-top: 24px; border-radius: 12px; background: #edf3f1; padding: 20px; }
+.result h2 { font-size: 1.1rem; margin: 0 0 14px; }
+.result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.result-card { min-width: 0; }
+.result-card h3 { font-size: .95rem; margin: 0 0 9px; }
+.bar { height: 15px; border-radius: 10px; background: #d3e2dd; overflow: hidden; }
+.bar span { display: block; height: 100%; background: #079b87; }
+.result-card:nth-child(2) .bar span { background: #e38a4a; }
+.result-card p { margin: 8px 0 0; overflow-wrap: anywhere; }
+.result-card strong { font-size: 1.3rem; }
+.error { color: #9c2a22; font-weight: 650; }
+.note { color: #52686d; font-size: .88rem; margin: 18px 0 0; }
+a { color: #086e66; }
+@media (max-width: 440px) { body { padding: 8px; } .result-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Propulsão no espaço · interativo</div>
+  <h1>Quanto propelente é preciso?</h1>
+  <p class="intro">Compara dois motores para a mesma manobra e a mesma massa final. Altera os valores e descobre como o impulso específico influencia a quantidade de propelente.</p>
+  <div class="grid">
+    <div><label for="delta">Variação de velocidade (km/s)</label><input id="delta" type="number" min="0" max="20" step="0.1" value="4.5" inputmode="decimal"><small>Δv da manobra; de 0 a 20 km/s.</small></div>
+    <div><label for="mass">Massa final (toneladas)</label><input id="mass" type="number" min="0.1" max="1000" step="0.1" value="30" inputmode="decimal"><small>Massa que permanece após a manobra, incluindo carga; de 0,1 a 1 000 t.</small></div>
+  </div>
+  <div class="grid engines">
+    <fieldset><legend>Motor A</legend><label for="preset-a">Exemplo ilustrativo</label><select id="preset-a"><option value="450" selected>Químico · 450 s</option><option value="900">Nuclear térmico · 900 s</option><option value="3000">Elétrico · 3 000 s</option><option value="custom">Personalizado</option></select><label for="isp-a">Impulso específico (s)</label><input id="isp-a" type="number" min="100" max="10000" step="1" value="450" inputmode="decimal"></fieldset>
+    <fieldset><legend>Motor B</legend><label for="preset-b">Exemplo ilustrativo</label><select id="preset-b"><option value="450">Químico · 450 s</option><option value="900" selected>Nuclear térmico · 900 s</option><option value="3000">Elétrico · 3 000 s</option><option value="custom">Personalizado</option></select><label for="isp-b">Impulso específico (s)</label><input id="isp-b" type="number" min="100" max="10000" step="1" value="900" inputmode="decimal"></fieldset>
+  </div>
+  <small>Os valores são exemplos para explorar o modelo, não motores selecionados. Impulso específico permitido: 100 a 10 000 s.</small>
+  <section class="result" aria-label="Resultados da comparação" aria-live="polite" aria-atomic="true">
+    <h2>Propelente para a manobra</h2>
+    <p class="error" id="error" hidden>Introduz valores dentro dos intervalos indicados e um impulso específico entre 100 e 10 000 s para cada motor.</p>
+    <div class="result-grid" id="results">
+      <div class="result-card"><h3>Motor A</h3><div class="bar" aria-hidden="true"><span id="bar-a"></span></div><p><strong id="prop-a"></strong> de propelente</p><p>Massa inicial: <span id="initial-a"></span></p></div>
+      <div class="result-card"><h3>Motor B</h3><div class="bar" aria-hidden="true"><span id="bar-b"></span></div><p><strong id="prop-b"></strong> de propelente</p><p>Massa inicial: <span id="initial-b"></span></p></div>
+    </div>
+  </section>
+  <p class="note">Modelo ideal: massa inicial = massa final × exp(Δv / (Isp × g₀)), com g₀ = 9,80665 m/s². As barras comparam massas de propelente entre si. A mesma massa final é uma hipótese de comparação: motores, tanques, blindagem e sistemas de potência podem ter massas diferentes. Não inclui reservas, perdas ou consumo adicional e não calcula impulso, trajetória nem duração. Um resultado favorável não demonstra que uma missão seja viável.</p>
+  <p class="note">Fonte da equação: <a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ideal-rocket-equation/" target="_blank" rel="noopener noreferrer">NASA Glenn Research Center · Ideal Rocket Equation</a>.</p>
+  <noscript>Ativa o JavaScript para calcular a comparação.</noscript>
+</main>
+<script>
+const get = id => document.getElementById(id);
+const format = new Intl.NumberFormat('pt-PT', { maximumFractionDigits: 2 });
+function update() {
+  const fields = ['delta', 'mass', 'isp-a', 'isp-b'].map(get);
+  const valid = fields.every(field => field.value !== '' && field.checkValidity());
+  get('error').hidden = valid;
+  get('results').hidden = !valid;
+  if (!valid) return;
+  const [delta, mass, a, b] = fields.map(field => Number(field.value));
+  const propellants = [a, b].map(isp => mass * Math.expm1(delta * 1000 / (isp * 9.80665)));
+  const max = Math.max(...propellants);
+  ['a', 'b'].forEach((id, i) => {
+    get(`prop-${id}`).textContent = `${format.format(propellants[i])} t`;
+    get(`initial-${id}`).textContent = `${format.format(mass + propellants[i])} t`;
+    get(`bar-${id}`).style.width = `${max ? 100 * propellants[i] / max : 0}%`;
+  });
+}
+['a', 'b'].forEach(id => {
+  get(`preset-${id}`).addEventListener('change', event => {
+    if (event.target.value !== 'custom') get(`isp-${id}`).value = event.target.value;
+    update();
+  });
+  get(`isp-${id}`).addEventListener('input', () => { get(`preset-${id}`).value = 'custom'; update(); });
+});
+['delta', 'mass'].forEach(id => get(id).addEventListener('input', update));
+update();
+</script>
+</body>
+</html>
