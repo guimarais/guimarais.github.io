@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quanto propelente para partir em direção à Lua?</title>
+<style>
+:root { font-family: system-ui, sans-serif; color: #233346; background: #f5f8fb; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 1rem; }
+main { max-width: 720px; margin: auto; padding: clamp(1rem, 3vw, 2rem); background: white; border: 1px solid #d5e0e8; border-radius: 16px; }
+h1 { margin: 0 0 .7rem; font-size: clamp(1.4rem, 4vw, 2rem); line-height: 1.2; }
+p { line-height: 1.5; }
+label { font-weight: 700; }
+output { color: #087c71; font-weight: 700; }
+input { width: 100%; accent-color: #087c71; }
+.comparacao { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .6rem; margin-top: 1.5rem; }
+.motor { text-align: center; min-width: 0; }
+h2 { font-size: clamp(.85rem, 2.4vw, 1rem); min-height: 2.5em; margin: 0; }
+.deposito { height: 150px; max-width: 95px; margin: .5rem auto; display: flex; align-items: end; border: 3px solid #aebfc2; border-radius: 12px 12px 18px 18px; overflow: hidden; }
+.nivel { width: 100%; height: 0; background: #dc8147; transition: height .2s ease; }
+.nuclear { background: #079b87; } .eletrico { background: #6878c7; }
+.valor { font-size: 1.1rem; font-weight: 700; }
+.nota { color: #526579; font-size: .9rem; }
+a { color: #075e92; }
+@media (prefers-reduced-motion: reduce) { .nivel { transition: none; } }
+</style>
+</head>
+<body><main>
+<h1>Quanto propelente para partir em direção à Lua?</h1>
+<p>A nave já está em órbita da Terra. Esta comparação não inclui o lançamento nem a chegada à órbita lunar.</p>
+<label for="massa">Massa da nave depois da manobra: <output id="massa-valor" for="massa">10 toneladas</output></label>
+<input id="massa" type="range" min="1" max="50" value="10" step="1">
+<div class="comparacao" aria-label="Quantidade ideal de propelente para cada motor" aria-live="polite" aria-atomic="true">
+<section class="motor"><h2>Químico</h2><div class="deposito" aria-hidden="true"><div class="nivel" id="nivel-quimico"></div></div><div class="valor" id="valor-quimico"></div></section>
+<section class="motor"><h2>Nuclear térmico</h2><div class="deposito" aria-hidden="true"><div class="nivel nuclear" id="nivel-nuclear"></div></div><div class="valor" id="valor-nuclear"></div></section>
+<section class="motor"><h2>Elétrico</h2><div class="deposito" aria-hidden="true"><div class="nivel eletrico" id="nivel-eletrico"></div></div><div class="valor" id="valor-eletrico"></div></section>
+</div>
+<p class="nota">As colunas usam a mesma escala, de 0 a 55 toneladas. Representam massas de propelente, não o tamanho dos depósitos.</p>
+<p class="nota">O motor nuclear térmico e o elétrico são considerados aqui para uso no espaço. O cálculo não determina o tempo nem se conseguem cumprir a trajetória.</p>
+<p class="nota">Comparação ideal: a mesma massa final inclui nave, carga e motor. Usa uma manobra de referência de 3,1 km/s e impulsos específicos ilustrativos de 450, 900 e 3 000 segundos. Os sistemas reais podem ter massas diferentes; reservas e perdas não estão incluídas. <a href="https://www.esa.int/esapub/bulletin/bullet103/biesbroek103.pdf">Referência para a manobra · ESA</a>.</p>
+<noscript>Ativa o JavaScript para explorar a comparação.</noscript>
+</main><script>
+const massa = document.getElementById('massa');
+const formato = new Intl.NumberFormat('pt-PT', { maximumFractionDigits: 1 });
+function atualizar() {
+  const valor = Number(massa.value);
+  document.getElementById('massa-valor').textContent = `${formato.format(valor)} ${valor === 1 ? 'tonelada' : 'toneladas'}`;
+  const resultados = [450, 900, 3000].map(isp => valor * Math.expm1(3100 / (isp * 9.80665)));
+  const escala = 55;
+  ['quimico', 'nuclear', 'eletrico'].forEach((id, i) => {
+    document.getElementById(`valor-${id}`).textContent = `${formato.format(resultados[i])} t`;
+    document.getElementById(`nivel-${id}`).style.height = `${resultados[i] / escala * 100}%`;
+  });
+}
+massa.addEventListener('input', atualizar);
+atualizar();
+</script></body></html>
