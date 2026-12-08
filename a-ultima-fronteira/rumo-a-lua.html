@@ -25,11 +25,24 @@ a { color: #075e92; }
 <body><main>
 <h1>Quanto propelente para partir em direção à Lua?</h1>
 <p>Para colocar uma nave de 10 toneladas numa trajetória em direção à Lua, a partir de órbita terrestre:</p>
+<svg viewBox="0 0 640 220" role="img" aria-labelledby="trajeto-titulo trajeto-desc" style="display:block;width:100%;height:auto;margin:1.2rem 0">
+<title id="trajeto-titulo">Da órbita terrestre em direção à Lua</title>
+<desc id="trajeto-desc">Uma trajetória ilustrativa parte da órbita da Terra em direção à Lua. As distâncias e os tamanhos não estão à escala.</desc>
+<defs><pattern id="grelha" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d7edf2" stroke-width="1"/></pattern><marker id="seta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#00afd0"/></marker></defs>
+<rect width="640" height="220" fill="#edf8fb"/><rect width="640" height="220" fill="url(#grelha)"/>
+<circle cx="110" cy="115" r="47" fill="white" stroke="#062346" stroke-width="3"/><path d="M75 100l21-18 17 7 11 17-11 13-16-3-7 16-14-2M121 144l10-17 18-3" fill="#b9e9f2" stroke="#062346" stroke-width="2"/>
+<ellipse cx="110" cy="115" rx="77" ry="71" fill="none" stroke="#00728a" stroke-width="2" stroke-dasharray="6 6"/>
+<circle cx="535" cy="90" r="32" fill="white" stroke="#062346" stroke-width="3"/><circle cx="525" cy="80" r="6" fill="#d7edf2"/><circle cx="544" cy="100" r="8" fill="#d7edf2"/>
+<path d="M154 57 C245 14 378 31 492 77" fill="none" stroke="#00afd0" stroke-width="4" marker-end="url(#seta)"/>
+<circle cx="154" cy="57" r="5" fill="#f6a000"/><path d="M147 57h-15m15-6v12" stroke="#062346" stroke-width="2"/>
+<text x="110" y="199" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#062346">Terra</text><text x="535" y="151" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#062346">Lua</text>
+<text x="267" y="133" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#00728a">Partida de órbita terrestre</text><text x="320" y="199" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#516477">Trajetória ilustrativa · não está à escala</text>
+</svg>
 <div class="grafico" role="img" aria-label="Massa ideal de propelente: motor químico, 10,2 toneladas; nuclear térmico, 4,2 toneladas; nuclear elétrico, 1,1 toneladas.">
 <div class="linha"><span>Químico</span><div class="barra"><span style="width:100%"></span></div><span class="valor">10,2 t</span></div>
 <div class="linha"><span>Nuclear térmico</span><div class="barra nuclear"><span style="width:41.2%"></span></div><span class="valor">4,2 t</span></div>
 <div class="linha"><span>Nuclear elétrico</span><div class="barra eletrico"><span style="width:10.8%"></span></div><span class="valor">1,1 t</span></div>
 </div>
 <p class="nota">Comparação idealizada. Os motores nuclear térmico e elétrico são considerados para uso no espaço. O cálculo não determina o tempo nem a viabilidade da trajetória.</p>
-<p class="nota">A massa final inclui nave, carga e motor. O exemplo usa uma manobra de 3,1 km/s e impulsos específicos de 450, 900 e 3 000 segundos. Não inclui diferenças na massa dos sistemas, reservas ou perdas. <a href="https://www.esa.int/esapub/bulletin/bullet103/biesbroek103.pdf">Referência para a manobra · ESA</a>.</p>
+<p class="nota">A massa final inclui nave, carga e motor. O exemplo usa uma manobra de 3,1 km/s e impulsos específicos de 450, 900 e 3 000 segundos. Não inclui diferenças na massa dos sistemas, reservas ou perdas. <a href="https://ntrs.nasa.gov/api/citations/20170010364/downloads/20170010364.pdf#page=30">Referência para a manobra · NASA</a>.</p>
 </main></body></html>
