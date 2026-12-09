@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 430" role="img" aria-labelledby="titulo descricao">
+  <title id="titulo">Blindagem de uma nave espacial</title>
+  <desc id="descricao">Um reactor numa extremidade da nave está separado da tripulação por uma blindagem. Outra camada protege o compartimento habitado da radiação espacial, que chega de várias direções. As blindagens reduzem a exposição, mas não eliminam toda a radiação.</desc>
+  <defs>
+    <marker id="seta-espaco" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#6878c7"/></marker>
+    <marker id="seta-reactor" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#dc8147"/></marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #233346; }
+    .rotulo { font-size: 19px; font-weight: 700; }
+    .nota { font-size: 16px; }
+    .espaco { fill: none; stroke: #6878c7; stroke-width: 4; stroke-dasharray: 9 8; marker-end: url(#seta-espaco); animation: fluxo 2s linear infinite; }
+    .reactor { fill: none; stroke: #dc8147; stroke-width: 4; stroke-dasharray: 9 8; marker-end: url(#seta-reactor); animation: fluxo 2s linear infinite; }
+    @keyframes fluxo { to { stroke-dashoffset: -34; } }
+    @media (prefers-reduced-motion: reduce) { .espaco, .reactor { animation: none; } }
+  </style>
+  <rect width="820" height="430" rx="18" fill="#f5f8fb"/>
+  <text x="410" y="36" text-anchor="middle" class="rotulo">Radiação do espaço</text>
+  <path class="espaco" d="M 400 52 L 400 125 M 525 55 L 525 125 M 650 55 L 650 125 M 736 188 L 700 188 M 525 340 L 525 297"/>
+  <rect x="110" y="184" width="205" height="47" rx="20" fill="#dce7ec" stroke="#233346" stroke-width="3"/>
+  <rect x="86" y="168" width="110" height="80" rx="15" fill="#f6d5bd" stroke="#9b4f23" stroke-width="3"/>
+  <circle cx="141" cy="208" r="22" fill="#dc8147"/>
+  <path class="reactor" d="M 200 191 L 278 191 M 200 224 L 278 224"/>
+  <path d="M 304 148 L 304 268 L 322 260 L 322 156 Z" fill="#087f75" stroke="#075d55" stroke-width="3"/>
+  <rect x="345" y="132" width="350" height="160" rx="72" fill="#bde5dd" stroke="#087f75" stroke-width="9"/>
+  <rect x="365" y="151" width="310" height="122" rx="55" fill="#fff" stroke="#aac9c4" stroke-width="2"/>
+  <g transform="translate(40 57) scale(.8)">
+    <circle cx="510" cy="188" r="14" fill="#d7e6ec" stroke="#233346" stroke-width="3"/>
+    <path d="M 510 203 v 32 m -19 -20 h 38 m -19 20 -15 20 m 15 -20 15 20" fill="none" stroke="#233346" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <text x="141" y="285" text-anchor="middle" class="rotulo">Reactor</text>
+  <text x="314" y="111" text-anchor="middle" class="nota">Blindagem</text>
+  <path d="M 314 118 L 314 142" stroke="#233346" stroke-width="2"/>
+  <text x="520" y="242" text-anchor="middle" class="nota">Tripulação</text>
+  <text x="620" y="326" text-anchor="middle" class="nota">Blindagem do habitat</text>
+  <path d="M 620 309 L 620 294" stroke="#233346" stroke-width="2"/>
+  <text x="410" y="385" text-anchor="middle" class="nota">As blindagens reduzem a exposição; não bloqueiam toda a radiação.</text>
+  <text x="410" y="410" text-anchor="middle" class="nota">Esquema ilustrativo, sem escala.</text>
+</svg>
