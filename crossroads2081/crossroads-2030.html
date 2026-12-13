@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Crossroads 2030 explores how to deliver and operate a small, reusable habitat near the Moon’s south pole.">
+  <title>Crossroads 2030 — A small base on the Moon</title>
+  <link rel="stylesheet" href="./style.css?v=20261130-1">
+  <link rel="stylesheet" href="./navigation.css?v=20261205-1">
+  <style>
+    .study-brand {font-size:1.15rem;font-weight:800;letter-spacing:-.04em;text-decoration:none}
+    .lunar-hero {display:grid;grid-template-columns:1fr .95fr;align-items:center;gap:clamp(2rem,5vw,5rem);padding-block:clamp(3rem,7vw,6.5rem)}
+    .lunar-hero h1 {margin:.3rem 0 1.1rem;font-size:clamp(3rem,6.5vw,6rem)}
+    .lunar-hero .lead {max-width:29rem}
+    .lunar-hero .study-name {color:var(--muted);font-size:.92rem;margin-top:.85rem}
+    .lunar-hero .button {display:inline-flex;margin-top:1.6rem}
+    .lunar-photo {background:var(--pale);border-top:4px solid var(--cyan)}
+    .lunar-photo img {width:100%;aspect-ratio:4/3;object-fit:cover}
+    .lunar-photo figcaption {padding:.8rem 1rem;color:var(--muted);font-size:.875rem;line-height:1.5}
+    .lunar-facts {margin-block:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line)}
+    .lunar-facts div {display:flex;flex-direction:column-reverse;gap:.45rem;padding:1.4rem 1.2rem}
+    .lunar-facts div:first-child {padding-inline-start:0}
+    .lunar-facts div+div {border-inline-start:1px solid var(--line)}
+    .lunar-facts dt {color:var(--muted);font-size:.9rem;line-height:1.4}
+    .lunar-facts dd {margin:0;font-size:clamp(1.3rem,3.8vw,2.7rem);font-weight:800;line-height:1;letter-spacing:-.055em}
+    .lunar-section {padding-block:clamp(3rem,6vw,5rem)}
+    .lunar-heading {margin-bottom:1.8rem;max-width:47rem}
+    .lunar-heading h2,.habitat-copy h2 {margin-bottom:.8rem;font-size:clamp(2rem,4.2vw,3.5rem)}
+    .lunar-heading p,.habitat-copy p {color:var(--muted)}
+    .route-sheet {--cargo:var(--blue);--crew:#a75a00;background:var(--pale);padding:clamp(.65rem,2.5vw,1.9rem);border-top:4px solid var(--cyan)}
+    .route-lanes,.route-zone {display:grid;grid-template-columns:10.5rem repeat(2,minmax(0,1fr));gap:0 1rem}
+    .route-lanes {margin-bottom:.65rem}
+    .route-lanes span {font-weight:800;font-size:.95rem}
+    .route-lanes span:first-child {grid-column:2;color:var(--cargo)}
+    .route-lanes span:last-child {color:var(--crew)}
+    .route-zone+.route-zone {margin-top:1rem}
+    .route-zone h3 {align-self:center;font-size:.95rem;letter-spacing:0;line-height:1.2}
+    .route-node {position:relative;background:white;border:1px solid var(--line);border-left:4px solid var(--cargo);padding:.75rem .85rem}
+    .route-node.crew {border-left-color:var(--orange)}
+    .route-zone+.route-zone .route-node::before {content:"";position:absolute;bottom:100%;left:1.05rem;width:2px;height:calc(1rem + 1px);background:var(--cargo)}
+    .route-zone+.route-zone .route-node.crew::before {background:var(--crew)}
+    .route-node strong {font-size:.98rem;line-height:1.25;display:block}
+    .route-node p,.route-support {font-size:.875rem;color:var(--muted);line-height:1.5;margin-top:.3rem}
+    .route-support {grid-column:2/-1;padding:.55rem .85rem;margin:.5rem 0 0;border:1px dashed #6b8190}
+    .route-sheet figcaption {margin-top:1.2rem;font-size:.875rem;line-height:1.5;color:var(--muted)}
+    .habitat {display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.6rem,5vw,4rem);align-items:center}
+    .habitat-copy p+p {margin-top:1rem}
+    .lunar-band {background:var(--pale)}
+    .lunar-list {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
+    .lunar-list article {border-top:3px solid var(--cyan);padding-top:.85rem}
+    .lunar-list h3 {font-size:1.25rem;margin-bottom:.5rem}
+    .lunar-list p {font-size:.95rem;color:var(--muted)}
+    .lunar-sources ul {padding-inline-start:1.25rem;line-height:1.8}
+    .lunar-sources a,.lunar-photo a {color:var(--blue)}
+    .lunar-footer {padding-block:1.5rem;border-top:1px solid var(--line)}
+    @media (max-width:800px) {
+      .lunar-hero,.habitat {grid-template-columns:1fr;gap:1.5rem}
+      .lunar-hero .lead {max-width:38rem}
+      .route-lanes,.route-zone {grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+      .route-lanes span:first-child {grid-column:1}
+      .route-zone h3,.route-support {grid-column:1/-1}
+      .route-zone+.route-zone .route-node::before {display:none}
+    }
+    @media (max-width:550px) {
+      .lunar-facts div {padding:.9rem .5rem}
+      .lunar-facts dt,.route-node p {font-size:.875rem}
+      .lunar-list {grid-template-columns:1fr;gap:1rem}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="site-brand study-brand" href="./">Crossroads 2081</a>
+    <nav aria-label="Main navigation">
+      <a href="./#wave-one">Fleet</a>
+      <a href="./studies.html" aria-current="page">Studies</a>
+      <a href="./#studies">Research</a>
+      <a href="./#sources">Sources</a>
+    </nav>
+    <a class="site-portfolio" href="../">Luis Guimarais / Portfolio</a>
+  </header>
+
+  <main id="main">
+    <section class="lunar-hero wrap" aria-labelledby="study-title">
+      <div>
+        <p class="eyebrow">Crossroads 2030</p>
+        <h1 id="study-title">A small base<br>on the Moon.</h1>
+        <p class="lead">Could two people spend a week at a reusable shelter near the lunar south pole? Begin with one cargo launch, check the shelter from Earth, then send the crew separately.</p>
+        <p class="study-name">Crossroads 2030 is the study name. First occupancy depends on mission readiness.</p>
+        <a class="button" href="#vehicle-schematic">See where the vehicles operate</a>
+      </div>
+      <figure class="lunar-photo">
+        <img src="./assets/crossroads-2030/orion.jpg" alt="The cratered lunar far side seen from Orion during Artemis I" width="1440" height="1080" fetchpriority="high">
+        <figcaption>Artemis I, 2022. Orion approaches the Moon. NASA · <a href="https://commons.wikimedia.org/wiki/File:Orion_Approaches_Moon_for_Outbound_Powered_Flyby_%28art001e000263%29.jpeg">public domain</a>.</figcaption>
+      </figure>
+    </section>
+
+    <dl class="lunar-facts wrap" aria-label="Reference mission targets">
+      <div><dt>Crew at the habitat</dt><dd>2 people</dd></div>
+      <div><dt>Per surface visit</dt><dd>7 days</dd></div>
+      <div><dt>Designed for vacancy</dt><dd>6 months</dd></div>
+    </dl>
+
+    <section class="lunar-section wrap" id="vehicle-schematic" aria-labelledby="vehicles-title">
+      <div class="lunar-heading">
+        <h2 id="vehicles-title">Where the vehicles operate</h2>
+        <p>The cargo flight goes first. Once mission control verifies the habitat and the crew’s return path, the crew launches on a separate flight.</p>
+      </div>
+      <figure class="route-sheet" aria-labelledby="vehicle-caption">
+        <div class="route-lanes" aria-hidden="true"><span>Cargo · first</span><span>Crew · later</span></div>
+
+        <section class="route-zone" aria-labelledby="earth-zone">
+          <h3 id="earth-zone">Earth</h3>
+          <div class="route-node" role="group" aria-label="Cargo at Earth"><strong>Heavy-lift Earth carrier</strong><p>A New Glenn–class carrier is the study reference for lifting the cargo stack into parking orbit.</p></div>
+          <div class="route-node crew" role="group" aria-label="Crew at Earth"><strong>Crew launch vehicle</strong><p>SLS and Orion are the Artemis reference for crew launch and Earth return.</p></div>
+          <p class="route-support"><strong>Ground stations</strong> track both flights and receive habitat telemetry.</p>
+        </section>
+
+        <section class="route-zone" aria-labelledby="earth-orbit-zone">
+          <h3 id="earth-orbit-zone">Earth orbit</h3>
+          <div class="route-node" role="group" aria-label="Cargo in Earth orbit"><strong>Crossroads lunar departure stage</strong><p>The proposed stage sends the lander and habitat onto a lunar trajectory.</p></div>
+          <div class="route-node crew" role="group" aria-label="Crew in Earth orbit"><strong>Earth-return spacecraft</strong><p>Orion supports transit. The selected crew system determines the propulsion and rendezvous plan.</p></div>
+          <p class="route-support"><strong>If Starship HLS is selected,</strong> tanker and depot flights support the Starship HLS option in Earth orbit.</p>
+        </section>
+
+        <section class="route-zone" aria-labelledby="lunar-orbit-zone">
+          <h3 id="lunar-orbit-zone">At the Moon</h3>
+          <div class="route-node" role="group" aria-label="Cargo arriving at the Moon"><strong>Uncrewed lunar cargo lander</strong><p>After separation from the departure stage, the lander navigates to the Moon and brings the intact habitat down.</p></div>
+          <div class="route-node crew" role="group" aria-label="Crew in lunar orbit"><strong>Crewed lunar lander</strong><p>Starship HLS and Blue Moon Mark 2 Alpha are references for descent and ascent. The crew returns to Orion for the trip home.</p></div>
+          <p class="route-support"><strong>A lunar communications relay</strong> covers required windows when the Moon or local terrain blocks a direct link.</p>
+        </section>
+
+        <section class="route-zone" aria-labelledby="moon-zone">
+          <h3 id="moon-zone">South-polar surface</h3>
+          <div class="route-node" role="group" aria-label="Cargo at the lunar surface"><strong>Cargo lander and starter habitat</strong><p>The habitat can stay on the deck if access, stability and protection from later landings check out.</p></div>
+          <div class="route-node crew" role="group" aria-label="Crew at the lunar surface"><strong>Crew lander and suited transfer</strong><p>Two people land separately, reach the shelter, then use their crew lander to ascend.</p></div>
+          <p class="route-support"><strong>A scout or surface utility rover</strong> assists if terrain, cargo loads or landing separation require it.</p>
+        </section>
+
+        <figcaption id="vehicle-caption">Crossroads 2030 mission schematic. The pictured missions elsewhere on this page are real precedents. Vehicle assignments and landing sites are open.</figcaption>
+      </figure>
+    </section>
+
+    <section class="lunar-section lunar-band" aria-labelledby="habitat-title">
+      <div class="habitat wrap">
+        <figure class="lunar-photo">
+          <img src="./assets/crossroads-2030/apollo-rover.jpg" alt="Eugene Cernan seated on the Apollo 17 lunar rover, with the lunar module behind him" width="1377" height="1440" loading="lazy">
+          <figcaption>Apollo 17, 1972. Eugene Cernan checks the rover at Taurus–Littrow. Harrison Schmitt / NASA · <a href="https://commons.wikimedia.org/wiki/File:Apollo_17_first_test_of_the_lunar_rover_AS17-147-22527HR.jpg">public domain</a>.</figcaption>
+        </figure>
+        <div class="habitat-copy">
+          <h2 id="habitat-title">Keep the shelter ready between visits</h2>
+          <p>One cargo launch would carry the cabin, solar panels, batteries, and equipment for remote checkout. Before the crew leaves Earth, controllers check the cabin pressure, temperature, power, and access route.</p>
+          <p>During the six months between visits, the habitat goes into a low-power state. Long shadows determine how much energy it has to store. The crew also needs a safe route between the shelter and their lander, with enough separation to protect the habitat from landing exhaust and dust.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lunar-section wrap" aria-labelledby="checks-title">
+      <div class="lunar-heading"><h2 id="checks-title">What the study still has to prove</h2></div>
+      <div class="lunar-list">
+        <article><h3>Fit the full cargo stack</h3><p>The working case allocates five tonnes for surface cargo. The cabin, folded equipment and lander also have to fit the launcher and its mounting hardware.</p></article>
+        <article><h3>Choose a usable site</h3><p>The cargo and crew landings need safe terrain, an accessible route, adequate communications and a power budget based on local sunlight.</p></article>
+        <article><h3>Compare the cost</h3><p>The proposed departure stage competes with buying a lunar delivery service. Compare the same cargo, all supporting launches and the cost of developing and qualifying the new stage.</p></article>
+      </div>
+      <div class="lunar-sources" id="references">
+        <details>
+          <summary>Mission and technology references</summary>
+          <ul>
+            <li><a href="https://www.nasa.gov/missions/artemis/nasa-partners-accelerate-lander-development-for-2028-moon-missions/">NASA’s lunar lander and refueling concepts</a></li>
+            <li><a href="https://www.blueorigin.com/news/new-glenn-expands-reach-with-gs3">Blue Origin’s planned GS3 departure stage</a></li>
+            <li><a href="https://www.nasa.gov/reference/moonbase-environment/">NASA’s guide to the lunar south-polar environment</a></li>
+            <li><a href="https://www.esa.int/articles/about-us/directorates/human-and-robotic-exploration/moon/lunar-science-tech-demos/lunar-pathfinder">ESA’s Lunar Pathfinder relay</a></li>
+          </ul>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer class="lunar-footer wrap"><a href="./studies.html">Back to Crossroads studies</a></footer>
+</body>
+</html>
