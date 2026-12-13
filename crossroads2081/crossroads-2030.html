@@ -27,7 +27,19 @@
     .lunar-heading {margin-bottom:1.8rem;max-width:47rem}
     .lunar-heading h2,.habitat-copy h2 {margin-bottom:.8rem;font-size:clamp(2rem,4.2vw,3.5rem)}
     .lunar-heading p,.habitat-copy p {color:var(--muted)}
-    .route-sheet {--cargo:var(--blue);--crew:#a75a00;background:var(--pale);padding:clamp(.65rem,2.5vw,1.9rem);border-top:4px solid var(--cyan)}
+    .route-map,.route-sheet {--cargo:var(--blue);--crew:#a75a00}
+    .route-map {background:var(--pale);border:1px solid var(--line);border-top:4px solid var(--cyan)}
+    .route-map img {width:100%;height:auto}
+    .route-key {display:flex;flex-wrap:wrap;gap:.45rem 1.6rem;padding:.9rem 1rem;border-bottom:1px solid var(--line);background:white}
+    .route-key span {display:inline-flex;align-items:center;gap:.55rem;font-size:.925rem;font-weight:700}
+    .route-key span::before {content:"";width:1.55rem;border-top:3px solid var(--cargo)}
+    .route-key .key-crew::before {border-color:var(--crew)}
+    .route-key .key-return::before {border-top:3px dashed var(--crew)}
+    .route-map figcaption {display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1.4rem;padding:.8rem 1rem;background:white;border-top:1px solid var(--line);color:var(--muted);font-size:.875rem;line-height:1.5}
+    .route-map figcaption a {color:var(--blue);font-weight:700}
+    .route-details {margin-top:1.35rem}
+    .route-details summary {width:fit-content;cursor:pointer;font-weight:700}
+    .route-sheet {background:var(--pale);padding:clamp(.65rem,2.5vw,1.9rem);margin-top:.7rem}
     .route-lanes,.route-zone {display:grid;grid-template-columns:10.5rem repeat(2,minmax(0,1fr));gap:0 1rem}
     .route-lanes {margin-bottom:.65rem}
     .route-lanes span {font-weight:800;font-size:.95rem}
@@ -42,7 +54,6 @@
     .route-node strong {font-size:.98rem;line-height:1.25;display:block}
     .route-node p,.route-support {font-size:.875rem;color:var(--muted);line-height:1.5;margin-top:.3rem}
     .route-support {grid-column:2/-1;padding:.55rem .85rem;margin:.5rem 0 0;border:1px dashed #6b8190}
-    .route-sheet figcaption {margin-top:1.2rem;font-size:.875rem;line-height:1.5;color:var(--muted)}
     .habitat {display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.6rem,5vw,4rem);align-items:center}
     .habitat-copy p+p {margin-top:1rem}
     .lunar-band {background:var(--pale)}
@@ -107,7 +118,22 @@
         <h2 id="vehicles-title">Where the vehicles operate</h2>
         <p>The cargo flight goes first. Once mission control verifies the habitat and the crew’s return path, the crew launches on a separate flight.</p>
       </div>
-      <figure class="route-sheet" aria-labelledby="vehicle-caption">
+      <figure class="route-map" aria-labelledby="vehicle-caption">
+        <div class="route-key" aria-label="Route legend">
+          <span>Cargo · first</span>
+          <span class="key-crew">Crew · after checkout</span>
+          <span class="key-return">Crew return</span>
+        </div>
+        <img src="./assets/crossroads-2030/vehicle-schematic.svg" alt="Earth and Moon with separate cargo and crew routes, vehicle icons at each operating location, and the depot, lunar relay and surface rover shown where needed." width="1120" height="550">
+        <figcaption id="vehicle-caption">
+          <span>Crossroads 2030 reference mission. Operating locations are schematic. Vehicle assignments and landing sites are open.</span>
+          <a href="./assets/crossroads-2030/vehicle-schematic.svg">Open full-size schematic</a>
+        </figcaption>
+      </figure>
+
+      <details class="route-details">
+        <summary>Vehicle roles by location</summary>
+        <div class="route-sheet">
         <div class="route-lanes" aria-hidden="true"><span>Cargo · first</span><span>Crew · later</span></div>
 
         <section class="route-zone" aria-labelledby="earth-zone">
@@ -138,8 +164,8 @@
           <p class="route-support"><strong>A scout or surface utility rover</strong> assists if terrain, cargo loads or landing separation require it.</p>
         </section>
 
-        <figcaption id="vehicle-caption">Crossroads 2030 mission schematic. The pictured missions elsewhere on this page are real precedents. Vehicle assignments and landing sites are open.</figcaption>
-      </figure>
+        </div>
+      </details>
     </section>
 
     <section class="lunar-section lunar-band" aria-labelledby="habitat-title">
