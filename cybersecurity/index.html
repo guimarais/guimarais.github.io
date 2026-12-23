@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A practical cloud cybersecurity course for engineers."><title>Cloud Cybersecurity · Course</title>
+<style>
+:root { color-scheme: light dark; --bg:#f4f7f8; --paper:#fff; --ink:#142c35; --muted:#526970; --line:#d3dfe1; --accent:#006e68; --shade:#e5f4f1; }
+@media (prefers-color-scheme: dark) { :root { --bg:#101d21; --paper:#17292e; --ink:#e7f1f0; --muted:#b1c6c7; --line:#385056; --accent:#7edbd0; --shade:#1d393b; } }
+* { box-sizing:border-box; } html { scroll-behavior:smooth; scroll-padding-top:1rem; } body { margin:0; background:var(--bg); color:var(--ink); font:1rem/1.7 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; } a { color:var(--accent); text-underline-offset:.18em; } a:focus-visible, summary:focus-visible { outline:3px solid var(--accent); outline-offset:3px; } .wrap { max-width:76rem; margin:auto; padding:0 1.25rem; } header { background:#102f36; color:#f5fbfa; padding:2.5rem 0 2rem; } .eyebrow { color:#91ded3; font-weight:700; font-size:.8rem; letter-spacing:.13em; text-transform:uppercase; } header h1 { font-size:clamp(2.2rem,7vw,4rem); line-height:1.04; letter-spacing:-.04em; max-width:14ch; margin:.6rem 0 1rem; } header p { color:#c6dddd; max-width:52ch; margin:0; } nav { background:var(--paper); border-bottom:1px solid var(--line); } nav .wrap { display:flex; flex-wrap:wrap; gap:.3rem 1.3rem; padding-top:.7rem; padding-bottom:.7rem; } nav a { font-weight:650; padding:.25rem 0; } main { display:grid; grid-template-columns:minmax(0,1fr); gap:1.25rem; padding-top:1.5rem!important; padding-bottom:4rem!important; } .section { min-width:0; background:var(--paper); border:1px solid var(--line); border-radius:1rem; padding:clamp(1.25rem,4vw,2.5rem); overflow-wrap:anywhere; } h1,h2,h3 { line-height:1.2; letter-spacing:-.025em; } .section h1 { margin-top:0; font-size:clamp(1.7rem,5vw,2.35rem); } h2 { margin-top:2.2rem; font-size:1.35rem; } p, li { max-width:75ch; } li + li { margin-top:.4rem; } table { display:block; max-width:100%; overflow-x:auto; border-collapse:collapse; margin:1.5rem 0; font-size:.95rem; } th,td { min-width:9rem; padding:.8rem; border:1px solid var(--line); text-align:left; vertical-align:top; } th { background:var(--shade); } details { background:var(--shade); padding:1rem 1.2rem; border-radius:.65rem; margin:1.5rem 0; } summary { cursor:pointer; font-weight:700; } footer { color:var(--muted); padding-bottom:2rem; font-size:.9rem; } @media (max-width:600px) { .wrap { padding-left:1rem; padding-right:1rem; } header { padding:2rem 0; } nav .wrap { gap:.15rem 1rem; } .section { border-radius:.65rem; } }
+</style></head><body><header><div class="wrap"><div class="eyebrow">A practical learning path</div><h1>Cloud cybersecurity</h1><p>Build security knowledge from first principles, one lesson at a time.</p></div></header><nav aria-label="Course navigation"><div class="wrap"><a href="#roadmap">Roadmap</a><a href="#lesson">Lesson 1</a><a href="#glossary">Glossary</a><a href="#progress">Progress</a></div></nav><main class="wrap">
+<section id="roadmap" class="section"><h1 id="cloud-cybersecurity-course">Cloud cybersecurity course</h1>
+<p>Start with <a href="#lesson">Lesson 1 — The CIA triad and shared
+responsibility</a>. Use the <a href="#progress">progress log</a> to
+record your answers and the <a href="#glossary">glossary</a> to revisit
+new terms.</p>
+<p>This course assumes experience with Python and cloud engineering and
+starts security from first principles. Plan for about four hours a week
+over 12 weeks. Each lesson introduces a security concept and closes with
+an exercise and a knowledge check. Choose Azure or AWS for the hands-on
+cloud labs. Use the other provider's examples to compare which controls
+and responsibilities carry over.</p>
+<p>The capstone is a small FastAPI service that handles fictional
+customer reports. Start locally with two synthetic customer accounts and
+at least one report per customer. Reuse the same service and report
+fixtures as you add controls. For cloud labs, use a dedicated test
+environment in your chosen provider. Record each week's result in the <a
+href="#progress">progress log</a> for the final demonstration.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Week</th>
+<th>Topic</th>
+<th>What you will produce</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Fundamentals</td>
+<td>Record one risk for the report service, its security objective, the
+control owner, and how you would verify the control.</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Network foundations</td>
+<td>Run a local FastAPI service with one read-only route and reports for
+two synthetic customers. Save a sample response, trace a separate HTTPS
+request through DNS, TCP, and TLS, and map where TLS would terminate in
+a cloud deployment of the API.</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Network isolation</td>
+<td>Draw the intended request path from client to API to report storage.
+Label which connections should be allowed and where those rules would be
+enforced.</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Identity and permissions</td>
+<td>Build a permissions table for customers, operators, and the workload
+identity. Specify who may read or update each report and what storage
+permissions the API needs.</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>API authentication and authorization</td>
+<td>Validate access tokens and enforce report ownership on reads and
+updates. Test that an owner succeeds and another signed-in customer is
+denied. Save an audit event for the denial without including a token or
+report contents.</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Cryptography and secrets</td>
+<td>Run the API in the chosen cloud test environment. Identify where TLS
+terminates and where stored reports are encrypted. Verify that the
+workload identity can read a test report without a static storage
+credential.</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Cloud hardening and governance</td>
+<td>Check that the deployed request path matches week 3, then verify
+that anonymous storage reads are denied and the workload identity
+retains its intended access.</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Application and supply-chain security</td>
+<td>Verify that invalid report updates are rejected. Review findings
+from scanning Python dependencies and, if used, the deployment image.
+Record what you fixed or deferred.</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Logging and detection</td>
+<td>Replay the week 5 denial with synthetic test requests. Verify that
+the event appears in the logs and that a series of denials triggers the
+expected alert.</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Incident response and recovery</td>
+<td>Triage the week 9 alert. Run a separate restore drill with synthetic
+reports and verify that the restored reports are intact and available
+within your recovery target.</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>AI application security</td>
+<td>Review a small retrieval-augmented generation example using the same
+report fixtures. Check that the retrieval layer applies report ownership
+rules before sending text to the model.</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Capstone review</td>
+<td>Demonstrate that owners can access their reports, cross-customer
+access is denied and logged, the alert fires, and the restore meets its
+target. Use your saved results to document remaining risks and
+tradeoffs.</td>
+</tr>
+</tbody>
+</table>
+<p>Adapted from <a
+href="https://chatgpt.com/c/6b21884d-d10c-83eb-b7cf-725da92e9726">Learn
+Cloud Cybersecurity</a> in the Cybersecurity project. The project draft
+established the six pillars, study pace, and FastAPI capstone. The
+week-by-week milestones organize those topics for local study.</p>
+</section>
+<section id="lesson" class="section"><h1 id="lesson-1--the-cia-triad-and-shared-responsibility">Lesson 1 —
+The CIA triad and shared responsibility</h1>
+<p>Allow about 25 minutes. By the end, you should be able to describe
+what can go wrong with a cloud API, name the security objective it
+affects, and explain who owns the control and how you would verify it.
+This exercise runs on paper with fictional data.</p>
+<h2 id="what-are-we-protecting">What are we protecting?</h2>
+<p>Imagine a FastAPI service that lets signed-in customers view and
+update their own reports. The reports contain private information, and
+customers need them during the workday. Think through what happens when
+someone sees a report they should never see, when a report is changed
+improperly, and when customers can't retrieve reports at all.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Objective</th>
+<th>Question to ask</th>
+<th>Example failure</th>
+<th>Example control</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Confidentiality</strong></td>
+<td>Who is allowed to see this?</td>
+<td>One customer receives another customer's report.</td>
+<td>Check report ownership before returning it.</td>
+</tr>
+<tr class="even">
+<td><strong>Integrity</strong></td>
+<td>Who is allowed to change this, and can we trust the result?</td>
+<td>A read-only staff account changes a report.</td>
+<td>Enforce write permissions and record who changed what.</td>
+</tr>
+<tr class="odd">
+<td><strong>Availability</strong></td>
+<td>Can authorized users get to it when they need it?</td>
+<td>The database won't accept connections and the API returns
+errors.</td>
+<td>Monitor failures and test recovery against a time target.</td>
+</tr>
+</tbody>
+</table>
+<p>One event can affect multiple objectives. If someone deletes every
+report, the stored data has been changed without authorization and
+customers can no longer read it.</p>
+<h2 id="from-a-weakness-to-a-control">From a weakness to a control</h2>
+<p>An <strong>asset</strong> is something you value, such as a customer
+report. A <strong>threat</strong> is a potential cause of harm, such as
+a person misusing a compromised account. A
+<strong>vulnerability</strong> is a weakness that could allow harm, such
+as overbroad permissions. <strong>Risk</strong> considers how likely a
+harmful outcome is and how serious its impact would be. A
+<strong>control</strong> is a measure that reduces risk, such as
+limiting what each account can read.</p>
+<p>For example, if a reporting account can read every customer's data, a
+compromised account could expose every report. Limit that account to the
+reports its job requires. To verify the control, use two synthetic
+customers in a test environment and confirm that a read attempt by the
+wrong customer is denied.</p>
+<h2 id="who-owns-the-control-in-the-cloud">Who owns the control in the
+cloud?</h2>
+<p>Under <strong>shared responsibility</strong>, the provider secures
+the underlying cloud infrastructure. You still own decisions such as who
+can read a customer report. The service you choose determines who
+handles other tasks, such as patching the operating system.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Decision or task</th>
+<th>Azure example</th>
+<th>AWS example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Secure the physical datacenter</td>
+<td>Microsoft handles it.</td>
+<td>AWS handles it.</td>
+</tr>
+<tr class="even">
+<td>Patch the guest OS on a virtual machine you manage</td>
+<td>You handle it on an Azure VM.</td>
+<td>You handle it on an EC2 instance.</td>
+</tr>
+<tr class="odd">
+<td>Decide who can read a specific report through your API</td>
+<td>Your application team handles it even on managed hosting.</td>
+<td>Your application team handles it even on managed hosting.</td>
+</tr>
+</tbody>
+</table>
+<p><a
+href="https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility">Microsoft
+Learn — Shared responsibility in the cloud</a> · <a
+href="https://aws.amazon.com/compliance/shared-responsibility-model/">AWS
+— Shared Responsibility Model</a></p>
+<h2 id="exercise">Exercise</h2>
+<p>The team stores report exports in cloud object storage, either Azure
+Blob Storage or Amazon S3. An export that should be private is readable
+by anyone. No one has confirmed whether it was downloaded.</p>
+<ol type="1">
+<li>Name the asset, the weakness, and the security objective at
+risk.</li>
+<li>Name one control that would prevent public reads. Describe what
+result you'd expect from an unauthenticated read and from an authorized
+application read after applying the control.</li>
+<li>Decide who owns the configuration of that control in this scenario,
+and explain why.</li>
+<li>Describe what you can conclude from the public setting and what
+evidence you would need to confirm an unauthorized download.</li>
+</ol>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol type="1">
+<li>Which security objective is affected when a report's totals are
+changed without authorization?</li>
+<li>Which objective is affected when all authorized users temporarily
+lose access to their reports?</li>
+<li>After the API moves from a VM to managed hosting, Noor signs in and
+receives Sofia's report. Name the asset, the weakness, and the security
+objective affected. Who owns the fix? Describe one read that should
+succeed and one that should be denied after the fix.</li>
+</ol>
+<p>Record your exercise and quiz answers in the <a
+href="#progress">progress log</a> before opening the self-check.</p>
+<details>
+<summary>Self-check and reference answers</summary>
+
+<p><strong>Storage exercise</strong></p>
+<ol type="1">
+<li>The exported report is the asset. Anonymous read access is the
+weakness, and confidentiality is at risk.</li>
+<li>Disallow anonymous blob access on the Azure storage account or
+enable S3 Block Public Access on the bucket. An unauthenticated read
+should be denied. A read by the application identity with the required
+permission should return the export. <a
+href="https://learn.microsoft.com/en-us/azure/storage/blobs/anonymous-read-access-prevent">Azure
+anonymous access controls</a> · <a
+href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html">S3
+Block Public Access</a></li>
+<li>The customer's team owns the storage configuration and the
+application's permissions. The provider operates the storage service and
+supplies the controls.</li>
+<li>Public readability establishes exposure. To confirm an unauthorized
+read, look for a successful read of the specific object by an anonymous
+or otherwise unauthorized requester during the exposure window. Azure
+Blob read logs require a diagnostic setting to collect them, and S3
+CloudTrail object data events are off by default. If no qualifying read
+is found and the logs are missing or incomplete, record whether a read
+occurred as <strong>unknown</strong>. <a
+href="https://learn.microsoft.com/en-us/azure/storage/blobs/monitor-blob-storage">Azure
+Blob monitoring</a> · <a
+href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/cloudtrail-logging-s3-info.html">S3
+CloudTrail events</a></li>
+</ol>
+<p><strong>Knowledge check</strong></p>
+<ol type="1">
+<li>Integrity.</li>
+<li>Availability.</li>
+<li>Sofia's report is the asset. The API failed to enforce report
+ownership, so confidentiality was affected. The application team owns
+the fix. Sofia's read should succeed and Noor's read of the same report
+should be denied.</li>
+</ol>
+</details>
+
+<p>You're ready to continue when you can connect a weakness to its
+security impact, name the control owner, describe both expected test
+outcomes, and explain what the logs can establish.</p>
+</section>
+<section id="glossary" class="section"><h1 id="course-glossary">Course glossary</h1>
+<table>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Meaning in this course</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Asset</td>
+<td>Something worth protecting, such as customer reports, credentials,
+or service uptime.</td>
+</tr>
+<tr class="even">
+<td>Availability</td>
+<td>Authorized users can reach a system or its data when needed.</td>
+</tr>
+<tr class="odd">
+<td>Confidentiality</td>
+<td>Information is accessible only to authorized people or systems.</td>
+</tr>
+<tr class="even">
+<td>Control</td>
+<td>A measure that reduces risk, such as an access rule, an alert, or a
+tested recovery procedure.</td>
+</tr>
+<tr class="odd">
+<td>Exposure</td>
+<td>A condition in which report data is accessible to someone who lacks
+permission to see it.</td>
+</tr>
+<tr class="even">
+<td>Integrity</td>
+<td>Data and systems stay accurate and protected from unauthorized
+changes.</td>
+</tr>
+<tr class="odd">
+<td>Report owner</td>
+<td>The customer to whom a report belongs.</td>
+</tr>
+<tr class="even">
+<td>Risk</td>
+<td>The possibility of harm, considered in terms of likelihood and
+impact.</td>
+</tr>
+<tr class="odd">
+<td>Shared responsibility</td>
+<td>The division of security duties between a cloud provider and its
+customer.</td>
+</tr>
+<tr class="even">
+<td>Threat</td>
+<td>A potential cause of harm, such as misuse of a compromised account
+or a hardware failure.</td>
+</tr>
+<tr class="odd">
+<td>Unauthorized read</td>
+<td>A successful retrieval of report data by someone who lacks
+permission to see it.</td>
+</tr>
+<tr class="even">
+<td>Vulnerability</td>
+<td>A weakness that could allow harm, such as an overly permissive
+access rule.</td>
+</tr>
+<tr class="odd">
+<td>Workload identity</td>
+<td>The identity the report API uses when it accesses another
+service.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="progress" class="section"><h1 id="learning-progress">Learning progress</h1>
+<p>Add a row as you start each lesson. Save the result you verified and
+a link or reference to its evidence.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Lesson</th>
+<th>Status</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="#lesson">01 — The CIA triad and shared
+responsibility</a></td>
+<td>Ready to begin</td>
+<td>Exercise and knowledge check answers are pending.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="lesson-1-notes">Lesson 1 notes</h2>
+<ul>
+<li><strong>Storage exercise</strong></li>
+<li><strong>Knowledge check</strong></li>
+<li><strong>Self-check and revisions</strong></li>
+<li><strong>Questions to revisit</strong></li>
+</ul>
+</section>
+</main><footer class="wrap">Cloud cybersecurity course · The roadmap describes planned lessons; Lesson 1 is currently available.</footer></body></html>
